@@ -7,8 +7,8 @@ export LIBRARY_PATH=$SP/nvidia/cudnn/lib:$SP/nvidia/nccl/lib:$LIBRARY_PATH
 export CUDA_HOME=/usr/local/cuda-12.8 PATH=/usr/local/cuda-12.8/bin:$PATH
 $UV pip install "torch==2.10.*" --index-url https://download.pytorch.org/whl/cu128
 TV=$($VIRTUAL_ENV/bin/python -c "import torch;print(torch.__version__.split('+')[0])")
-echo "torch==$TV" > /tmp/claude-1047/s/355463324053/scratchpad/torch_pin.txt
-export UV_CONSTRAINT=/tmp/claude-1047/s/355463324053/scratchpad/torch_pin.txt
+echo "torch==$TV" > ${PIN:=$(mktemp)}
+export UV_CONSTRAINT=${PIN:=$(mktemp)}
 $UV pip install "nvidia-cudnn-cu12>=9.12,<10"
 $UV pip install --reinstall --no-cache "transformer_engine[pytorch]" --no-build-isolation
 $UV pip install --reinstall --no-cache "fast-hadamard-transform @ git+https://github.com/Dao-AILab/fast-hadamard-transform.git" --no-build-isolation
