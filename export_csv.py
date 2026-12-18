@@ -14,7 +14,8 @@ import os
 R = os.path.dirname(os.path.abspath(__file__))
 TASKS = ["boolq", "piqa", "hellaswag", "winogrande", "arc_easy", "arc_challenge", "openbookqa", "siqa"]
 METHODS = {"dense": "Dense", "gisp": "GISP", "minitron": "Minitron", "slicegpt": "SliceGPT", "llmpruner": "LLM-Pruner",
-           "langprune": "Lang-Prune", "wanda": "Wanda", "sparsegpt": "SparseGPT", "armor": "ARMOR", "tom": "TOM-Pruning"}
+           "langprune": "Lang-Prune", "wanda": "Wanda", "sparsegpt": "SparseGPT", "armor": "ARMOR", "tom": "TOM-Pruning",
+           "swiftsvd": "Swift-SVD", "zerosum": "Zero-Sum SVD", "d2quant": "D²Quant"}
 MODELS = ["Qwen3-4B-Base", "Qwen3-8B-Base", "Qwen3-14B-Base"]
 MINITRON_TARGET = {"Qwen3-4B-Base": "target 3B params", "Qwen3-8B-Base": "target 6B params",
                    "Qwen3-14B-Base": "target 10B params"}  # --prune_target_params in jobs 30_minitron_*
@@ -52,6 +53,12 @@ def main_rows():
                 elif key == "tom":
                     st = meta.get("sparsity_type", "unstructured")
                     setting = st if st != "unstructured" else f"{round(100 * meta['sparsity'])}% unstructured"
+                elif key == "swiftsvd":  # params kept ratio, uniform ranks; params counted factored r*(m+n)
+                    setting = f"{round(100 * meta['ratio'])}% params kept (uniform rank)"
+                elif key == "zerosum":
+                    setting = f"{round(100 * meta['prune_ratio'])}% params pruned"
+                elif key == "d2quant":  # weight-only PTQ: no params removed
+                    setting = f"W{meta['bits']} group {meta['group_size']} (weight-only)"
                 elif key == "armor":
                     setting = "2:4"
                 elif key == "minitron":

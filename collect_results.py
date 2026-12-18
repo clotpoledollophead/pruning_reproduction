@@ -15,10 +15,11 @@ R = os.path.dirname(os.path.abspath(__file__))
 MC = len(sys.argv) > 1 and sys.argv[1] == "mc"
 RES = "results_mc" if MC else "results"
 TASKS = ["boolq", "piqa", "hellaswag", "winogrande", "arc_easy", "arc_challenge", "openbookqa", "siqa"]
-ORDER = ["dense", "gisp", "minitron", "slicegpt", "llmpruner", "langprune", "wanda", "sparsegpt", "tom", "armor"]
+ORDER = ["dense", "gisp", "minitron", "slicegpt", "llmpruner", "langprune", "wanda", "sparsegpt", "tom", "swiftsvd", "zerosum", "d2quant", "armor"]
 NAMES = {"dense": "Dense", "gisp": "GISP", "minitron": "Minitron", "slicegpt": "SliceGPT",
          "armor": "ARMOR (2:4)", "langprune": "Lang-Prune", "llmpruner": "LLM-Pruner",
-         "wanda": "Wanda", "sparsegpt": "SparseGPT", "tom": "TOM-Pruning"}
+         "wanda": "Wanda", "sparsegpt": "SparseGPT", "tom": "TOM-Pruning",
+         "swiftsvd": "Swift-SVD", "zerosum": "Zero-Sum SVD", "d2quant": "D²Quant"}
 MODELS = ["Qwen3-4B-Base", "Qwen3-8B-Base", "Qwen3-14B-Base"]
 MASK_BASED = ("gisp", "armor", "wanda", "sparsegpt", "tom")  # dense shapes kept; zeros only
 
@@ -35,6 +36,12 @@ def load_rows():
             if method == "tom":
                 st = d["meta"].get("sparsity_type", "unstructured")
                 setting = st if st != "unstructured" else f"{setting} unstr."
+            if method == "swiftsvd":
+                setting = f"ratio {d['meta']['ratio']} kept"
+            if method == "zerosum":
+                setting = f"{d['meta']['prune_ratio']} pruned"
+            if method == "d2quant":
+                setting = f"W{d['meta']['bits']} g{d['meta']['group_size']}"
             if method in ("wanda", "sparsegpt"):
                 setting = "2:4" if d["meta"].get("sparsity_type") == "2:4" else f"{setting} unstr."
             out.append({"key": method, "method": NAMES[method], "model": model, "setting": setting,

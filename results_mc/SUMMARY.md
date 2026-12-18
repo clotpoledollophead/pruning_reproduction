@@ -23,6 +23,9 @@
 | Qwen3-4B-Base | TOM-Pruning | 0.5 unstr. | 74.9 | 69.0 | 32.1 | 55.4 | 92.0 | 80.3 | 70.8 | 63.7 | 67.3 |
 | Qwen3-4B-Base | TOM-Pruning | 0.6 unstr. | 66.2 | 56.9 | 25.3 | 49.2 | 82.5 | 64.4 | 49.0 | 54.1 | 55.9 |
 | Qwen3-4B-Base | TOM-Pruning | 0.7 unstr. | 61.7 | 49.6 | 25.0 | 49.6 | 25.0 | 22.7 | 27.2 | 32.9 | 36.7 |
+| Qwen3-4B-Base | Swift-SVD | ratio 0.4 kept | 38.2 | 49.5 | 25.0 | 49.5 | 25.8 | 23.4 | 26.4 | 32.3 | 33.8 |
+| Qwen3-4B-Base | Swift-SVD | ratio 0.6 kept | 62.2 | 49.9 | 25.1 | 47.4 | 24.8 | 22.3 | 27.0 | 32.3 | 36.4 |
+| Qwen3-4B-Base | Swift-SVD | ratio 0.8 kept | 63.0 | 52.8 | 24.9 | 49.3 | 47.9 | 41.8 | 32.6 | 43.2 | 44.4 |
 | Qwen3-8B-Base | Dense |  | 83.2 | 83.5 | 63.6 | 63.7 | 96.8 | 91.2 | 85.2 | 77.5 | 80.6 |
 | Qwen3-8B-Base | GISP | 0.2 | 52.8 | 65.3 | 32.9 | 52.8 | 87.9 | 72.3 | 69.6 | 61.4 | 61.9 |
 | Qwen3-8B-Base | GISP | 0.3 | 60.3 | 54.7 | 28.8 | 49.9 | 69.4 | 56.1 | 48.8 | 47.3 | 51.9 |
@@ -42,6 +45,9 @@
 | Qwen3-8B-Base | TOM-Pruning | 0.5 unstr. | 77.2 | 79.6 | 40.4 | 60.6 | 94.5 | 85.5 | 77.0 | 71.4 | 73.3 |
 | Qwen3-8B-Base | TOM-Pruning | 0.6 unstr. | 76.6 | 58.7 | 26.0 | 53.4 | 86.2 | 73.0 | 66.0 | 55.8 | 62.0 |
 | Qwen3-8B-Base | TOM-Pruning | 0.7 unstr. | 62.2 | 50.2 | 25.1 | 50.4 | 41.3 | 31.7 | 28.4 | 35.9 | 40.6 |
+| Qwen3-8B-Base | Swift-SVD | ratio 0.4 kept | 44.7 | 49.7 | 24.7 | 51.9 | 24.6 | 23.0 | 28.0 | 32.3 | 34.9 |
+| Qwen3-8B-Base | Swift-SVD | ratio 0.6 kept | 62.2 | 49.7 | 24.9 | 50.0 | 25.0 | 22.7 | 27.4 | 33.1 | 36.9 |
+| Qwen3-8B-Base | Swift-SVD | ratio 0.8 kept | 63.0 | 62.5 | 27.7 | 50.7 | 61.5 | 50.2 | 43.0 | 54.0 | 51.6 |
 | Qwen3-14B-Base | Dense |  | 87.2 | 87.9 | 69.8 | 73.0 | 97.9 | 93.0 | 88.0 | 78.6 | 84.4 |
 | Qwen3-14B-Base | GISP | 0.2 | 73.9 | 70.6 | 39.6 | 58.7 | 90.8 | 78.6 | 74.6 | 61.3 | 68.5 |
 | Qwen3-14B-Base | GISP | 0.3 | 69.1 | 56.1 | 27.3 | 52.9 | 81.2 | 65.4 | 62.2 | 55.5 | 58.7 |
@@ -61,6 +67,9 @@
 | Qwen3-14B-Base | TOM-Pruning | 0.5 unstr. | 76.9 | 83.0 | 38.8 | 63.9 | 96.5 | 90.3 | 83.6 | 75.3 | 76.0 |
 | Qwen3-14B-Base | TOM-Pruning | 0.6 unstr. | 71.8 | 75.2 | 26.9 | 53.0 | 93.5 | 84.0 | 74.2 | 69.4 | 68.5 |
 | Qwen3-14B-Base | TOM-Pruning | 0.7 unstr. | 62.2 | 49.8 | 25.1 | 49.6 | 56.0 | 41.6 | 33.0 | 43.3 | 45.1 |
+| Qwen3-14B-Base | Swift-SVD | ratio 0.4 kept | – | – | – | – | – | – | – | – | – |
+| Qwen3-14B-Base | Swift-SVD | ratio 0.6 kept | 64.2 | 50.9 | 25.3 | 49.0 | 31.4 | 29.7 | 32.6 | 34.9 | 39.7 |
+| Qwen3-14B-Base | Swift-SVD | ratio 0.8 kept | 78.4 | 54.5 | 33.3 | 58.2 | 85.1 | 72.6 | 63.2 | 64.7 | 63.7 |
 
 ## Efficiency (bf16, HF transformers, 1× A100 80GB, batch-1 unless noted)
 
@@ -87,6 +96,9 @@ Mask-based methods (GISP, Wanda, SparseGPT, ARMOR 2:4) keep dense weight shapes,
 | Qwen3-4B-Base | TOM-Pruning | 0.5 unstr. | 2.21 | 45.2 | 4.02 / 2.21 | 43.6 | 16069 | 32.3 | 1.01× / 1.04× | 12.0 |
 | Qwen3-4B-Base | TOM-Pruning | 0.6 unstr. | 1.84 | 54.2 | 4.02 / 1.84 | 43.4 | 16171 | 32.4 | 1.01× / 1.04× | 12.0 |
 | Qwen3-4B-Base | TOM-Pruning | 0.7 unstr. | 1.48 | 63.2 | 4.02 / 1.48 | 43.4 | 16327 | 31.5 | 1.01× / 1.01× | 12.0 |
+| Qwen3-4B-Base | Swift-SVD | ratio 0.4 kept | 1.84 | 54.2 | 4.02 / 4.02 | 50.1 | 13270 | 35.7 | 0.88× / 1.14× | 9.3 |
+| Qwen3-4B-Base | Swift-SVD | ratio 0.6 kept | 2.57 | 36.1 | 4.02 / 4.02 | 50.1 | 13177 | 31.3 | 0.88× / 1.00× | 9.3 |
+| Qwen3-4B-Base | Swift-SVD | ratio 0.8 kept | 3.30 | 18.1 | 4.02 / 4.02 | 71.3 | 11349 | 35.7 | 0.62× / 1.14× | 9.3 |
 | Qwen3-8B-Base | Dense |  | 8.19 | 0.0 | 7.57 / 7.57 | 60.4 | 10356 | 30.9 | 1.00× / 1.00× | 17.7 |
 | Qwen3-8B-Base | GISP | 0.2 | 6.78 | 17.2 | 7.57 / 6.16 | 66.3 | 8908 | 28.6 | 0.91× / 0.92× | 34.1 |
 | Qwen3-8B-Base | GISP | 0.3 | 6.12 | 25.3 | 7.57 / 5.49 | 65.1 | 9041 | 29.1 | 0.93× / 0.94× | 17.7 |
@@ -106,6 +118,9 @@ Mask-based methods (GISP, Wanda, SparseGPT, ARMOR 2:4) keep dense weight shapes,
 | Qwen3-8B-Base | TOM-Pruning | 0.5 unstr. | 4.72 | 42.4 | 7.57 / 4.10 | 60.3 | 10250 | 32.1 | 1.00× / 1.04× | 22.0 |
 | Qwen3-8B-Base | TOM-Pruning | 0.6 unstr. | 4.02 | 50.9 | 7.57 / 3.40 | 60.8 | 10341 | 32.2 | 0.99× / 1.04× | 22.0 |
 | Qwen3-8B-Base | TOM-Pruning | 0.7 unstr. | 3.33 | 59.4 | 7.57 / 2.71 | 60.5 | 10409 | 32.1 | 1.00× / 1.04× | 22.0 |
+| Qwen3-8B-Base | Swift-SVD | ratio 0.4 kept | 4.02 | 50.9 | 7.57 / 7.57 | 63.9 | 9784 | 36.1 | 0.95× / 1.17× | 17.7 |
+| Qwen3-8B-Base | Swift-SVD | ratio 0.6 kept | 5.41 | 33.9 | 7.57 / 7.57 | 142.0 | 4390 | 21.0 | 0.43× / 0.68× | 17.7 |
+| Qwen3-8B-Base | Swift-SVD | ratio 0.8 kept | 6.80 | 17.0 | 7.57 / 7.57 | 75.6 | 8310 | 28.7 | 0.80× / 0.93× | 17.7 |
 | Qwen3-14B-Base | Dense |  | 14.77 | 0.0 | 13.99 / 13.99 | 96.4 | 6169 | 28.1 | 1.00× / 1.00× | 30.8 |
 | Qwen3-14B-Base | GISP | 0.2 | 12.13 | 17.9 | 13.99 / 11.35 | 106.1 | 5447 | 24.9 | 0.91× / 0.89× | 30.8 |
 | Qwen3-14B-Base | GISP | 0.3 | 10.79 | 27.0 | 13.99 / 10.01 | 106.9 | 5419 | 25.8 | 0.90× / 0.92× | 60.4 |
@@ -125,6 +140,9 @@ Mask-based methods (GISP, Wanda, SparseGPT, ARMOR 2:4) keep dense weight shapes,
 | Qwen3-14B-Base | TOM-Pruning | 0.5 unstr. | 8.16 | 44.7 | 13.99 / 7.38 | 96.9 | 6142 | 28.6 | 0.99× / 1.02× | 36.2 |
 | Qwen3-14B-Base | TOM-Pruning | 0.6 unstr. | 6.84 | 53.7 | 13.99 / 6.06 | 95.6 | 6186 | 28.9 | 1.01× / 1.03× | 36.2 |
 | Qwen3-14B-Base | TOM-Pruning | 0.7 unstr. | 5.52 | 62.6 | 13.99 / 4.74 | 94.6 | 6237 | 28.5 | 1.02× / 1.01× | 36.2 |
+| Qwen3-14B-Base | Swift-SVD | ratio 0.4 kept | 6.84 | 53.7 | 13.99 / 13.99 | 105.7 | 5922 | 30.9 | 0.91× / 1.10× | 30.8 |
+| Qwen3-14B-Base | Swift-SVD | ratio 0.6 kept | 9.48 | 35.8 | 13.99 / 13.99 | 105.5 | 5901 | 30.9 | 0.91× / 1.10× | 30.8 |
+| Qwen3-14B-Base | Swift-SVD | ratio 0.8 kept | 12.13 | 17.9 | 13.99 / 13.99 | 105.0 | 5948 | 31.1 | 0.92× / 1.11× | 30.8 |
 
 ## Job runtimes (wall clock, from logs/worker_gpu*.log)
 
