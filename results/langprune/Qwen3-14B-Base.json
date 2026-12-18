@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "method": "Lang-Prune",
+    "model": "Qwen/Qwen3-14B-Base",
+    "ckpt": "LangPrune/prune_log/langprune_Qwen3-14B-Base_sp50_max/pytorch_model.bin",
+    "sparsity": 0.5
+  },
+  "params": {
+    "total": 9416729600,
+    "non_embedding": 7860904960,
+    "nonzero": 9416651993
+  },
+  "eval_config": {
+    "ppl_seqlen": 2048,
+    "tasks": [
+      "boolq",
+      "piqa",
+      "hellaswag",
+      "winogrande",
+      "arc_easy",
+      "arc_challenge",
+      "openbookqa",
+      "siqa"
+    ],
+    "num_fewshot": 0,
+    "lm_eval_version": "0.4.9"
+  },
+  "zero_shot": {
+    "boolq": {
+      "acc": 0.6201834862385321,
+      "acc_stderr": 0.008488668235778608
+    },
+    "piqa": {
+      "acc": 0.6300326441784548,
+      "acc_stderr": 0.011264415223415267,
+      "acc_norm": 0.6278563656147987,
+      "acc_norm_stderr": 0.011277968313592745
+    },
+    "hellaswag": {
+      "acc": 0.342760406293567,
+      "acc_stderr": 0.004736621698861182,
+      "acc_norm": 0.4391555467038439,
+      "acc_norm_stderr": 0.004952698802275659
+    },
+    "winogrande": {
+      "acc": 0.5224940805051302,
+      "acc_stderr": 0.014038257824059895
+    },
+    "arc_easy": {
+      "acc": 0.4137205387205387,
+      "acc_stderr": 0.010105878530238139,
+      "acc_norm": 0.38257575757575757,
+      "acc_norm_stderr": 0.009972837790531477
+    },
+    "arc_challenge": {
+      "acc": 0.19197952218430034,
+      "acc_stderr": 0.011509598906598117,
+      "acc_norm": 0.23890784982935154,
+      "acc_norm_stderr": 0.012461071376316612
+    },
+    "openbookqa": {
+      "acc": 0.184,
+      "acc_stderr": 0.01734617478175285,
+      "acc_norm": 0.286,
+      "acc_norm_stderr": 0.02022934632917752
+    },
+    "siqa": {
+      "acc": 0.40429887410440124,
+      "acc_stderr": 0.011104892398300802
+    },
+    "avg": 0.4401839950714769
+  },
+  "eval_seconds": 1000.4551033973694,
+  "inference": {
+    "device": "NVIDIA A100 80GB PCIe",
+    "dtype": "torch.bfloat16",
+    "prefill_len": 512,
+    "prompt_len": 128,
+    "new_tokens": 128,
+    "prefill_ms_median": 100.02293204888701,
+    "prefill_tokens_per_s": 5118.826148285234,
+    "prefill_bs8_tokens_per_s": 5940.431019790417,
+    "generate_s_median": 4.612692464957945,
+    "decode_tokens_per_s": 27.749519607561137,
+    "peak_mem_gb": 20.169140736
+  },
+  "macs_per_token_linear": {
+    "dense": 8638392320,
+    "nonzero": 8638382590
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "meta": {
+    "method": "TOM-Pruning",
+    "model": "Qwen/Qwen3-4B-Base",
+    "sparsity": 0.5,
+    "sparsity_type": "2:4",
+    "lambda_m": 0.0001,
+    "sigma": 1.0,
+    "cal": "c4 128x4096 seed0",
+    "dtype": "bf16",
+    "measured_layer_sparsity": 0.5,
+    "prune_seconds": 332.89943194389343
+  },
+  "params": {
+    "total": 4022468096,
+    "non_embedding": 3633511936,
+    "nonzero": 2205810034
+  },
+  "macs_per_token_linear": {
+    "dense": 4022272000,
+    "nonzero": 2205613938
+  },
+  "eval_config": {
+    "ppl_seqlen": 2048,
+    "tasks": [
+      "boolq",
+      "piqa",
+      "hellaswag",
+      "winogrande",
+      "arc_easy",
+      "arc_challenge",
+      "openbookqa",
+      "siqa"
+    ],
+    "num_fewshot": 0,
+    "lm_eval_version": "0.4.9",
+    "prompt_style": "mc",
+    "prompt_source": "prompt-samples/task_data.py format_example; letter loglikelihood"
+  },
+  "inference": {
+    "device": "NVIDIA A100 80GB PCIe",
+    "dtype": "torch.bfloat16",
+    "prefill_len": 512,
+    "prompt_len": 128,
+    "new_tokens": 128,
+    "prefill_ms_median": 44.383744010701776,
+    "prefill_tokens_per_s": 11535.7550700668,
+    "prefill_bs8_tokens_per_s": 15961.937935172225,
+    "generate_s_median": 3.9650883509311825,
+    "decode_tokens_per_s": 32.28175230192281,
+    "peak_mem_gb": 12.022404608
+  },
+  "zero_shot": {
+    "boolq": {
+      "acc": 0.6397553516819572,
+      "n": 3270,
+      "pred_dist": {
+        "no": 179,
+        "yes": 3091
+      },
+      "gold_dist": {
+        "no": 1237,
+        "yes": 2033
+      }
+    },
+    "piqa": {
+      "acc": 0.5255712731229597,
+      "n": 1838,
+      "pred_dist": {
+        "A": 572,
+        "B": 1266
+      },
+      "gold_dist": {
+        "A": 910,
+        "B": 928
+      }
+    },
+    "hellaswag": {
+      "acc": 0.24955188209520016,
+      "n": 10042,
+      "pred_dist": {
+        "A": 8625,
+        "B": 34,
+        "C": 32,
+        "D": 1351
+      },
+      "gold_dist": {
+        "A": 2515,
+        "B": 2485,
+        "C": 2584,
+        "D": 2458
+      }
+    },
+    "winogrande": {
+      "acc": 0.494869771112865,
+      "n": 1267,
+      "pred_dist": {
+        "A": 424,
+        "B": 843
+      },
+      "gold_dist": {
+        "A": 628,
+        "B": 639
+      }
+    },
+    "arc_easy": {
+      "acc": 0.6675084175084175,
+      "n": 2376,
+      "pred_dist": {
+        "1": 37,
+        "2": 12,
+        "3": 14,
+        "4": 34,
+        "A": 529,
+        "B": 593,
+        "C": 564,
+        "D": 591,
+        "E": 2
+      },
+      "gold_dist": {
+        "1": 26,
+        "2": 22,
+        "3": 23,
+        "4": 26,
+        "A": 570,
+        "B": 563,
+        "C": 610,
+        "D": 535,
+        "E": 1
+      }
+    },
+    "arc_challenge": {
+      "acc": 0.5025597269624573,
+      "n": 1172,
+      "pred_dist": {
+        "1": 6,
+        "2": 5,
+        "3": 6,
+        "4": 5,
+        "A": 193,
+        "B": 323,
+        "C": 294,
+        "D": 339,
+        "E": 1
+      },
+      "gold_dist": {
+        "1": 3,
+        "2": 10,
+        "3": 7,
+        "4": 2,
+        "A": 263,
+        "B": 301,
+        "C": 303,
+        "D": 283
+      }
+    },
+    "openbookqa": {
+      "acc": 0.342,
+      "n": 500,
+      "pred_dist": {
+        "A": 76,
+        "B": 123,
+        "C": 106,
+        "D": 195
+      },
+      "gold_dist": {
+        "A": 138,
+        "B": 126,
+        "C": 132,
+        "D": 104
+      }
+    },
+    "siqa": {
+      "acc": 0.4329580348004094,
+      "n": 1954,
+      "pred_dist": {
+        "A": 427,
+        "B": 1020,
+        "C": 507
+      },
+      "gold_dist": {
+        "A": 643,
+        "B": 654,
+        "C": 657
+      }
+    },
+    "avg": 0.4818468071605333
+  },
+  "eval_seconds": 789.2068912982941
+}

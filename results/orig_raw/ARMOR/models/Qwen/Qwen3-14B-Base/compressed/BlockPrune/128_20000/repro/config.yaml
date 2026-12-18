@@ -1,0 +1,63 @@
+add_bias: false
+base_model: Qwen/Qwen3-14B-Base
+calibration_data_path: ../LLM_data/Qwen/Qwen3-14B-Base/hessian_diag
+calibration_data_type: hessian_diag
+compress:
+  compression_config:
+    block_diagonal_config:
+      block_size: 128
+      importance_weight: hessianDiag
+    naive_compression_config:
+      compression_config:
+        frac_nonzero: 0.5
+        normalizer_kwargs:
+          norm_order: []
+          p: 2
+          zero:
+          - false
+          - false
+        pattern:
+        - 2
+        - 4
+      init_config:
+        _target_: src.sparse_compress.SparseLinear
+    normalizer_kwargs:
+      norm_order:
+      - 0
+      - 1
+      p: 2
+      zero:
+      - false
+      - false
+    optimizer_config:
+      _target_: torch.optim.Adam
+      lr: 0.0001
+    training_config:
+      _target_: src.ARMOR_compress.TrainingConfig
+      log_freq: 100
+      loss_atol: 1.0e-08
+      loss_rtol: 1.0e-06
+      n_continous_updates_per_iter: 1
+      n_iters: 20000
+      n_sparse_core_updates_per_iter: 1
+      overall_patience: 100
+      sparse_core_step_select: gradient_all_random
+  init_config:
+    _target_: src.ARMOR_compress.ARMOR_Linear
+    verbose: false
+data_dir: ../LLM_data
+dataset_config_base_path: config/dataset/
+datasets:
+- ctx_len: 8192
+  dataset_config: SlimPajama-6B
+  n_samples: 128
+iter_sweep: false
+iter_sweep_freq: 1000
+log_wandb: false
+resume_layerwise: true
+run_name: BlockPrune/128_20000/repro
+save_path: ./models/Qwen/Qwen3-14B-Base/compressed/BlockPrune/128_20000/repro
+seed: 0
+temp_path: ./models/Qwen/Qwen3-14B-Base/temp/BlockPrune/128_20000/repro
+verbose: false
+weight_path: ../LLM_data/Qwen/Qwen3-14B-Base/original_weights

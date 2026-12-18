@@ -1,0 +1,3 @@
+path: TRSP/external_code
+upstream: https://github.com/fmk345/TRSP
+commit: 9fb34351da7342f43ef060e5d92804f45f46591d

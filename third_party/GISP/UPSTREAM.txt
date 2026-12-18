@@ -1,0 +1,3 @@
+path: GISP
+upstream: https://github.com/uncc-efficient-ai/GISP.git
+commit: 7702eb54d2d5a2ea549c4d999ca8193bd7bb7e5e

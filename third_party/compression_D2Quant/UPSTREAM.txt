@@ -1,0 +1,3 @@
+path: compression/D2Quant
+upstream: https://github.com/XIANGLONGYAN/D2Quant
+commit: 28f274e83ac6ccbb3e465922772f1c8f5fc311d5

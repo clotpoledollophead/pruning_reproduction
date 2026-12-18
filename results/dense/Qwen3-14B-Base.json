@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "method": "dense",
+    "model": "Qwen/Qwen3-14B-Base"
+  },
+  "params": {
+    "total": 14768307200,
+    "non_embedding": 13212482560,
+    "nonzero": 14768233428
+  },
+  "eval_config": {
+    "ppl_seqlen": 2048,
+    "tasks": [
+      "boolq",
+      "piqa",
+      "hellaswag",
+      "winogrande",
+      "arc_easy",
+      "arc_challenge",
+      "openbookqa",
+      "siqa"
+    ],
+    "num_fewshot": 0,
+    "lm_eval_version": "0.4.9"
+  },
+  "wikitext2_ppl": 6.3817644119262695,
+  "zero_shot": {
+    "boolq": {
+      "acc": 0.8663608562691132,
+      "acc_stderr": 0.00595125819883566
+    },
+    "piqa": {
+      "acc": 0.8052230685527747,
+      "acc_stderr": 0.009240006693317718,
+      "acc_norm": 0.8193688792165397,
+      "acc_norm_stderr": 0.008975971037338042
+    },
+    "hellaswag": {
+      "acc": 0.6187014538936467,
+      "acc_stderr": 0.004847129907908661,
+      "acc_norm": 0.8138816968731328,
+      "acc_norm_stderr": 0.0038840668811314662
+    },
+    "winogrande": {
+      "acc": 0.7403314917127072,
+      "acc_stderr": 0.01232270070555267
+    },
+    "arc_easy": {
+      "acc": 0.8367003367003367,
+      "acc_stderr": 0.00758482927028157,
+      "acc_norm": 0.8194444444444444,
+      "acc_norm_stderr": 0.007892841444554429
+    },
+    "arc_challenge": {
+      "acc": 0.5563139931740614,
+      "acc_stderr": 0.014518421825670452,
+      "acc_norm": 0.590443686006826,
+      "acc_norm_stderr": 0.014370358632472442
+    },
+    "openbookqa": {
+      "acc": 0.35,
+      "acc_stderr": 0.021352091786223104,
+      "acc_norm": 0.48,
+      "acc_norm_stderr": 0.022365160424231336
+    },
+    "siqa": {
+      "acc": 0.5578300921187308,
+      "acc_stderr": 0.011238140029326939
+    },
+    "avg": 0.7109576433301869
+  },
+  "eval_seconds": 1016.3996767997742,
+  "inference": {
+    "device": "NVIDIA A100 80GB PCIe",
+    "dtype": "torch.bfloat16",
+    "prefill_len": 512,
+    "prompt_len": 128,
+    "new_tokens": 128,
+    "prefill_ms_median": 99.34810001868755,
+    "prefill_tokens_per_s": 5153.596293272764,
+    "prefill_bs8_tokens_per_s": 6008.182287053683,
+    "generate_s_median": 4.556480930070393,
+    "decode_tokens_per_s": 28.09185464933407,
+    "peak_mem_gb": 30.832843264
+  },
+  "macs_per_token_linear": {
+    "dense": 13989969920,
+    "nonzero": 13989963230
+  }
+}

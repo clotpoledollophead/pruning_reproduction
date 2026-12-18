@@ -1,0 +1,16 @@
+diff --git a/scripts/calibration_data_generation/generate.py b/scripts/calibration_data_generation/generate.py
+index fe8d21c..6e4929f 100755
+--- a/scripts/calibration_data_generation/generate.py
++++ b/scripts/calibration_data_generation/generate.py
+@@ -120,6 +120,11 @@ def generate_calibration_data(model: AutoModelForCausalLM,
+         else:
+             batch_attention_mask = None
+         # forward pass
++        # [repro] with a single visible GPU, device_map="auto" places the whole model on it without input hooks
++        dev = model.get_input_embeddings().weight.device
++        batch_tokens = batch_tokens.to(dev)
++        if batch_attention_mask is not None:
++            batch_attention_mask = batch_attention_mask.to(dev)
+         model(input_ids=batch_tokens, attention_mask=batch_attention_mask)
+         
+     #get the logged calibration data from the model 

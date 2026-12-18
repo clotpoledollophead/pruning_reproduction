@@ -1,0 +1,25 @@
+diff --git a/examples/megatron_bridge/prune_minitron.py b/examples/megatron_bridge/prune_minitron.py
+index 74e7794..3190fa9 100644
+--- a/examples/megatron_bridge/prune_minitron.py
++++ b/examples/megatron_bridge/prune_minitron.py
+@@ -490,6 +490,7 @@ def main(args: argparse.Namespace):
+             "num_layers_in_last_pipeline_stage": args.num_layers_in_last_pipeline_stage,
+             "pipeline_dtype": torch.bfloat16,
+             "seq_length": args.seq_length,
++            "gradient_accumulation_fusion": False,  # [repro] needs APEX; irrelevant for pruning (as in quantize.py)
+             # MTP is not supported during calibration; drop it
+             "mtp_num_layers": 0,
+             "mtp_hybrid_override_pattern": None,
+diff --git a/modelopt/torch/utils/dataset_utils.py b/modelopt/torch/utils/dataset_utils.py
+index 4eb8641..a6a3f5a 100644
+--- a/modelopt/torch/utils/dataset_utils.py
++++ b/modelopt/torch/utils/dataset_utils.py
+@@ -292,7 +292,7 @@ SUPPORTED_DATASET_CONFIG: dict[str, Any] = {
+         "preprocess": lambda sample: sample["text"],
+     },
+     "c4": {
+-        "config": {"path": "c4", "name": "en", "split": ["train"]},
++        "config": {"path": "allenai/c4", "name": "en", "split": ["train"]},  # [repro] legacy "c4" script repo unsupported by datasets>=4
+         "preprocess": lambda sample: sample["text"],
+     },
+     "wikitext": {

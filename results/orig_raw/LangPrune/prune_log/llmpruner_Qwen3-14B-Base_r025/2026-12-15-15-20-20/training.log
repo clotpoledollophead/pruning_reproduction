@@ -1,0 +1,8 @@
+2026-12-15 15:20:20 - INFO :       We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+2026-12-15 15:20:26 - INFO :       Use taylor pruner...
+2026-12-15 15:20:27 - INFO :       Start Pruning, model: Remix Calibration data
+2026-12-15 15:20:32 - INFO :       Start Backwarding in iterative steps = 0...
+2026-12-15 15:20:32 - INFO :       Mixed language, Start Backwarding in iterative step = 0
+2026-12-15 15:20:33 - INFO :       [Mixed Langs] Iter step 0 done, memory: 56543.33 MB
+2026-12-15 15:20:36 - INFO :       After Iter 1/1, #parameters: 12495518720
+2026-12-15 15:20:36 - INFO :       #Param before: 14768307200, #Param after: 12495518720, Ratio = 84.6104%

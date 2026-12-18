@@ -1,0 +1,184 @@
+diff --git a/external_code/GISP/modeling/__init__.py b/external_code/GISP/modeling/__init__.py
+index 905ead6..a447f0a 100644
+--- a/external_code/GISP/modeling/__init__.py
++++ b/external_code/GISP/modeling/__init__.py
+@@ -1,5 +1,8 @@
+ from .modeling_llama import *
+-from .modeling_gpt2 import *
++try:
++    from .modeling_gpt2 import *
++except ImportError:  # [repro] SequenceSummary gone in transformers>=4.50; GPT-2 path unused
++    GPT2LMHeadModel = None
+ from .modeling_mistral import *
+ 
+ def prepare_inputs_for_generation(self, input_ids, past=None, **kwargs):
+@@ -60,4 +63,5 @@ def prepare_inputs_for_generation(self, input_ids, past=None, **kwargs):
+         }
+ 
+ 
+-GPT2LMHeadModel.prepare_inputs_for_generation = prepare_inputs_for_generation
++if GPT2LMHeadModel is not None:
++    GPT2LMHeadModel.prepare_inputs_for_generation = prepare_inputs_for_generation
+diff --git a/external_code/GISP/pruners/grad_sp_global.py b/external_code/GISP/pruners/grad_sp_global.py
+index b8962da..35e0b1e 100644
+--- a/external_code/GISP/pruners/grad_sp_global.py
++++ b/external_code/GISP/pruners/grad_sp_global.py
+@@ -43,7 +43,9 @@ class grad_sp_global(non_uniform_pruner):
+         pass
+ 
+     def global_grad_sp(self):
+-        head_dim = self.get_model().config.hidden_size // self.get_model().config.num_attention_heads
++        # [repro] Qwen3 sets head_dim explicitly (Qwen3-4B: 128 != 2560/32); fall back to the Llama formula otherwise
++        head_dim = getattr(self.get_model().config, 'head_dim', None) or \
++            self.get_model().config.hidden_size // self.get_model().config.num_attention_heads
+         head_num = self.get_model().config.num_attention_heads
+         hidden_dim = self.get_model().config.hidden_size
+         intermediate_size = self.get_model().config.intermediate_size
+@@ -68,6 +70,13 @@ class grad_sp_global(non_uniform_pruner):
+                                                                 'q_name']).weight.data.dtype)
+                         attn_block.forward = types.MethodType(hooking_llama3(self.gqa_mask_record[index]),
+                                                               attn_block)
++                    elif 'Qwen3' in self.config.model.name:  # [repro] transformers>=4.53 Qwen3 attention w/ q_norm/k_norm
++                        self.gqa_mask_record[index] = torch.ones(self.get_model().config.num_attention_heads,
++                                                            device=self.get_model().device,
++                                                            dtype=getattr(attn_block, self.layer_mapping['attn'][
++                                                                'q_name']).weight.data.dtype)
++                        attn_block.forward = types.MethodType(hooking_qwen3(self.gqa_mask_record[index]),
++                                                              attn_block)
+                     elif 'Qwen' in self.config.model.name:
+                         self.gqa_mask_record[index] = torch.ones(self.get_model().config.num_attention_heads,
+                                                             device=self.get_model().device,
+@@ -745,6 +754,24 @@ class grad_sp_global(non_uniform_pruner):
+             self.model = copy.deepcopy(backup_model)
+             self.get_model().to('cuda')
+ 
++        def run_eval(model, sparsity, target):
++            # [repro] if GISP_UNIFIED_EVAL_DIR is set, use the shared unified eval instead of GISP's own
++            out_dir = os.environ.get('GISP_UNIFIED_EVAL_DIR')
++            if out_dir:
++                import sys
++                sys.path.insert(0, '/workspace/S115065538/pruning_reproduction/unified_eval')
++                from unified_eval import evaluate as unified_evaluate
++                m = model.module if hasattr(model, 'module') else model
++                was_training = m.training
++                unified_evaluate(m, self.tokenizer, f'{out_dir}/sp{target}.json',
++                                 meta={'method': 'GISP', 'model': self.config.model.name,
++                                       'target_sparsity': target, 'measured_sparsity': float(sparsity)})
++                m.train(was_training)
++                return
++            eval_ppl(model, self.tokenizer, save=True,
++                     save_path=f'{self.config.task.output_folder}/sp_{sparsity}_ppl.pth')
++            eval_lm_eval(model, self.tokenizer, self.config, f'sp_{sparsity}_lm_eval', quick=False)
++
+         def evaluate_intermediate(eval_intermediate_lists, intermediate_index, prev_sparsity, prev_model, cur_sparsity,
+                                   cur_model):
+             if intermediate_index >= len(eval_intermediate_lists):
+@@ -757,17 +784,11 @@ class grad_sp_global(non_uniform_pruner):
+                 if distance_prev < distance_cur:
+                     cur_model = cur_model.to('cpu')
+                     prev_model = prev_model.to('cuda')
+-                    eval_ppl(prev_model, self.tokenizer, save=True,
+-                             save_path=f'{self.config.task.output_folder}/sp_{prev_sparsity}_ppl.pth')
+-                    eval_lm_eval(prev_model, self.tokenizer, self.config, f'sp_{prev_sparsity}_lm_eval',
+-                                 quick=False)
++                    run_eval(prev_model, prev_sparsity, next_intermediate_sparsity)
+                     prev_model = prev_model.to('cpu')
+                     cur_model = cur_model.to('cuda')
+                 else:
+-                    eval_ppl(cur_model, self.tokenizer, save=True,
+-                             save_path=f'{self.config.task.output_folder}/sp_{cur_sparsity}_ppl.pth')
+-                    eval_lm_eval(cur_model, self.tokenizer, self.config, f'sp_{cur_sparsity}_lm_eval',
+-                                 quick=False)
++                    run_eval(cur_model, cur_sparsity, next_intermediate_sparsity)
+             return flag
+ 
+         def prune_iterative(iteration):
+@@ -794,6 +815,10 @@ class grad_sp_global(non_uniform_pruner):
+                 if len(bypassed_blocks) == 80:
+                     break
+                 r = ratios[iter_index]
++                if os.environ.get('GISP_STOP_AFTER_LAST_EVAL') and eval_intermediate and \
++                        intermediate_index >= len(eval_intermediate):
++                    logger.info('[repro] all intermediate sparsities evaluated; stopping the trajectory early')
++                    break
+                 W_dicts, grad_norm, weight_norm, grad_acc_norm, avg_loss = obtain_info_iterative(0)
+                 current_sparsity = self.check_sparsity(real_pruning=False)
+ 
+@@ -1344,3 +1369,39 @@ def hooking_mistral_0_3(mask, real_prune=False):
+         return attn_output, attn_weights, past_key_value
+ 
+     return forward
++
++
++def hooking_qwen3(mask, real_prune=False):
++    """[repro] GQA head-mask hook for Qwen3Attention (transformers 4.53 API). Same masking scheme as
++    hooking_qwen2_5: k/v are repeated to one per query head, then multiplied by the per-head mask."""
++    from transformers.models.qwen3.modeling_qwen3 import apply_rotary_pos_emb, repeat_kv
++
++    def forward(self, hidden_states, position_embeddings, attention_mask, past_key_value=None,
++                cache_position=None, **kwargs):
++        input_shape = hidden_states.shape[:-1]
++        hidden_shape = (*input_shape, -1, self.head_dim)
++        query_states = self.q_norm(self.q_proj(hidden_states).view(hidden_shape)).transpose(1, 2)
++        key_states = self.k_norm(self.k_proj(hidden_states).view(hidden_shape)).transpose(1, 2)
++        value_states = self.v_proj(hidden_states).view(hidden_shape).transpose(1, 2)
++        cos, sin = position_embeddings
++        query_states, key_states = apply_rotary_pos_emb(query_states, key_states, cos, sin)
++        if past_key_value is not None:
++            cache_kwargs = {"sin": sin, "cos": cos, "cache_position": cache_position}
++            key_states, value_states = past_key_value.update(key_states, value_states, self.layer_idx, cache_kwargs)
++        key_states = repeat_kv(key_states, self.num_key_value_groups)
++        value_states = repeat_kv(value_states, self.num_key_value_groups)
++        m = mask.view(1, key_states.shape[1], 1, 1).to(device=key_states.device, dtype=key_states.dtype)
++        if real_prune:
++            keep_heads = torch.where(mask)[0]
++            key_states, value_states = key_states[:, keep_heads], value_states[:, keep_heads]
++        else:
++            key_states, value_states = key_states * m, value_states * m
++        attn_weights = torch.matmul(query_states, key_states.transpose(2, 3)) * self.scaling
++        if attention_mask is not None:
++            attn_weights = attn_weights + attention_mask[:, :, :, : key_states.shape[-2]]
++        attn_weights = nn.functional.softmax(attn_weights, dim=-1, dtype=torch.float32).to(query_states.dtype)
++        attn_output = torch.matmul(attn_weights, value_states).transpose(1, 2).contiguous()
++        attn_output = self.o_proj(attn_output.reshape(*input_shape, -1).contiguous())
++        return attn_output, attn_weights
++
++    return forward
+diff --git a/external_code/GISP/pruners/non_uniform_pruner.py b/external_code/GISP/pruners/non_uniform_pruner.py
+index e5e971c..c780199 100644
+--- a/external_code/GISP/pruners/non_uniform_pruner.py
++++ b/external_code/GISP/pruners/non_uniform_pruner.py
+@@ -1,3 +1,4 @@
++import os
+ import copy
+ import logging
+ import math
+@@ -929,6 +930,8 @@ class non_uniform_pruner(Pruner):
+         pass
+ 
+     def evaluation(self, current_ratio, title=None, quick=False):
++        if os.environ.get('GISP_UNIFIED_EVAL_DIR'):  # [repro] metrics come from unified_eval instead
++            return
+         eval_ppl(self.get_wrapped_model(), self.tokenizer, save=True,
+                  save_path=title if title is not None else f'{self.config.task.output_folder}/sp_{current_ratio}_ppl.pth')
+         if quick:
+diff --git a/modules/model/hf.py b/modules/model/hf.py
+index 104c215..74b6f36 100644
+--- a/modules/model/hf.py
++++ b/modules/model/hf.py
+@@ -79,6 +79,15 @@ def make_hf_model(model_config):
+             # model.config.pad_token_id = tokenizer.pad_token_id
+         else:
+             raise NotImplementedError
++    elif 'Qwen3' in model_config.name or 'qwen3' in model_config.name:
++        # [repro] Qwen3 via upstream transformers modeling (no custom modeling file needed: GISP masks weights
++        # in place and patches attention through hooking_qwen3)
++        from transformers import Qwen3Config, Qwen3ForCausalLM
++        config = Qwen3Config.from_pretrained(model_config.name, attn_implementation='eager')
++        model = Qwen3ForCausalLM.from_pretrained(model_config.name, config=config,
++                                                 torch_dtype=str_to_torch_dtype(model_config.torch_dtype))
++        tokenizer = AutoTokenizer.from_pretrained(model_config.name)
++        tokenizer.padding_side = "left"
+     elif 'qwen' in model_config.name or 'Qwen' in model_config.name:
+         if model_config.type == 'causal':
+             if model_config.custom_modeling:

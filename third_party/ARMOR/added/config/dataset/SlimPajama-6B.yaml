@@ -1,0 +1,6 @@
+# [repro] cerebras/SlimPajama-627B was removed from the HF Hub (404). DKYoon/SlimPajama-6B is a random
+# sample of SlimPajama-627B with the same source mix; ARMOR only needs 128 x 8192 tokens of it.
+_target_: "src.data.PretrainDatasetConfig"
+dataset_name: "DKYoon/SlimPajama-6B"
+dataset_instance: null
+split: "train"

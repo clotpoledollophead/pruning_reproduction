@@ -1,0 +1,3 @@
+path: Model-Optimizer
+upstream: https://github.com/NVIDIA/Model-Optimizer.git
+commit: 66422a195996351edbe8a1fdbe63353338b241b2

@@ -1,0 +1,24 @@
+2026-12-14 15:16:15 - INFO :       We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+2026-12-14 15:16:19 - INFO :       Use taylor pruner...
+2026-12-14 15:16:19 - INFO :       Prepare multi-lingual calibration dataset: ['ar', 'iw', 'cs', 'ru', 'de', 'en', 'es', 'id', 'zh']
+2026-12-14 15:16:24 - INFO :       language = ar, Start Backwarding in iterative step = 0
+2026-12-14 15:16:31 - INFO :       [ar] Iter step 0 done, memory: 31394.57 MB
+2026-12-14 15:16:39 - INFO :       language = iw, Start Backwarding in iterative step = 0
+2026-12-14 15:16:46 - INFO :       [iw] Iter step 0 done, memory: 31526.37 MB
+2026-12-14 15:16:52 - INFO :       language = cs, Start Backwarding in iterative step = 0
+2026-12-14 15:16:58 - INFO :       [cs] Iter step 0 done, memory: 31657.32 MB
+2026-12-14 15:17:06 - INFO :       language = ru, Start Backwarding in iterative step = 0
+2026-12-14 15:17:12 - INFO :       [ru] Iter step 0 done, memory: 31528.05 MB
+2026-12-14 15:17:18 - INFO :       language = de, Start Backwarding in iterative step = 0
+2026-12-14 15:17:24 - INFO :       [de] Iter step 0 done, memory: 31528.90 MB
+2026-12-14 15:17:30 - INFO :       language = en, Start Backwarding in iterative step = 0
+2026-12-14 15:17:36 - INFO :       [en] Iter step 0 done, memory: 31529.74 MB
+2026-12-14 15:17:43 - INFO :       language = es, Start Backwarding in iterative step = 0
+2026-12-14 15:17:49 - INFO :       [es] Iter step 0 done, memory: 31660.69 MB
+2026-12-14 15:17:56 - INFO :       language = id, Start Backwarding in iterative step = 0
+2026-12-14 15:18:02 - INFO :       [id] Iter step 0 done, memory: 31531.43 MB
+2026-12-14 15:18:08 - INFO :       language = zh, Start Backwarding in iterative step = 0
+2026-12-14 15:18:14 - INFO :       [zh] Iter step 0 done, memory: 31532.27 MB
+2026-12-14 15:18:16 - INFO :       n_pruned: 221184, target_sparsity: 0.5, initial_total_channels: 442368
+2026-12-14 15:18:18 - INFO :       After Iter 1/1, #parameters: 5470491648
+2026-12-14 15:18:18 - INFO :       #Param before: 8190735360, #Param after: 5470491648, Ratio = 66.7888%

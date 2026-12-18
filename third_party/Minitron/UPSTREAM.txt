@@ -1,0 +1,3 @@
+path: Minitron
+upstream: https://github.com/NVlabs/Minitron.git
+commit: fed740c91886155e1f272159ef662536bb673593

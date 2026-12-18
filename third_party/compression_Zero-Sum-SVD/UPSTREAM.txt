@@ -1,0 +1,3 @@
+path: compression/Zero-Sum-SVD
+upstream: https://github.com/mint-vu/Zero-Sum-SVD
+commit: 37e73f60875dbd5f0bf06327ae51d182c19fea33

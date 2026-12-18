@@ -1,0 +1,3 @@
+path: compression/Swift-SVD
+upstream: https://github.com/hiahei/Swift-SVD
+commit: 58f5771388b999fbdd84019d639c2c9b325644db

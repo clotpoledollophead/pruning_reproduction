@@ -1,0 +1,4 @@
+Sarah was a much better surgeon than Maria so _ always got the easier cases.
+A: Sarah
+B: Maria
+Answer:

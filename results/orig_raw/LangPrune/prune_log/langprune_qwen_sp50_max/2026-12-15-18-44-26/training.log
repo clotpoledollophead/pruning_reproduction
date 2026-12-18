@@ -1,0 +1,14 @@
+2026-12-15 18:44:26 - INFO :       We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+2026-12-15 18:44:30 - INFO :       Use taylor pruner...
+2026-12-15 18:44:30 - INFO :       Prepare multi-lingual calibration dataset: ['ar', 'iw', 'cs', 'ru', 'de', 'en', 'es', 'id', 'zh']
+2026-12-15 18:44:36 - INFO :       language = ar, Start Backwarding in iterative step = 0
+2026-12-15 18:44:42 - INFO :       [ar] Iter step 0 done, memory: 31394.57 MB
+2026-12-15 18:44:51 - INFO :       language = iw, Start Backwarding in iterative step = 0
+2026-12-15 18:44:57 - INFO :       [iw] Iter step 0 done, memory: 31526.37 MB
+2026-12-15 18:45:04 - INFO :       language = cs, Start Backwarding in iterative step = 0
+2026-12-15 18:45:10 - INFO :       [cs] Iter step 0 done, memory: 31657.32 MB
+2026-12-15 18:45:18 - INFO :       language = ru, Start Backwarding in iterative step = 0
+2026-12-15 18:45:28 - INFO :       [ru] Iter step 0 done, memory: 31528.05 MB
+2026-12-15 18:45:35 - INFO :       language = de, Start Backwarding in iterative step = 0
+2026-12-15 18:45:44 - INFO :       [de] Iter step 0 done, memory: 31528.90 MB
+2026-12-15 18:45:50 - INFO :       language = en, Start Backwarding in iterative step = 0

@@ -1,0 +1,3 @@
+path: compression/SliderQuant
+upstream: https://github.com/deep-optimization/SliderQuant
+commit: bf2641ece550d5f6edb0028c2ae8b0ee658bc9bf

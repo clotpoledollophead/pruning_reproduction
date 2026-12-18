@@ -1,0 +1,103 @@
+group,eval_suite,model,method,setting,params_removed_pct,boolq,piqa,hellaswag,winogrande,arc_easy,arc_challenge,openbookqa,siqa,avg
+Qwen3 reproduction,lm_eval,Qwen3-4B-Base,Dense,,0.0,82.84,77.97,73.65,70.56,76.05,51.45,40.8,50.05,65.42
+Qwen3 reproduction,lm_eval,Qwen3-4B-Base,GISP,0.2,17.9,66.33,75.63,65.43,64.56,63.97,40.87,35.2,47.39,57.42
+Qwen3 reproduction,lm_eval,Qwen3-4B-Base,GISP,0.3,27.2,63.27,71.33,55.09,59.51,50.46,29.86,32.4,42.43,50.54
+Qwen3 reproduction,lm_eval,Qwen3-4B-Base,GISP,0.4,36.0,52.08,65.13,44.47,56.04,40.53,24.83,28.6,39.46,43.89
+Qwen3 reproduction,lm_eval,Qwen3-4B-Base,GISP,0.5,45.3,62.14,58.27,34.46,53.04,34.47,22.87,27.4,36.23,41.11
+Qwen3 reproduction,lm_eval,Qwen3-4B-Base,Minitron,target 3B params,25.7,59.57,66.92,51.08,60.54,46.89,30.29,31.4,40.63,48.41
+Qwen3 reproduction,lm_eval,Qwen3-4B-Base,SliceGPT,0.25,8.6,62.23,65.72,49.92,61.09,51.64,31.14,34.4,40.84,49.62
+Qwen3 reproduction,lm_eval,Qwen3-4B-Base,LLM-Pruner,0.25,13.9,72.17,75.57,67.03,67.32,70.66,44.8,39.0,47.24,60.47
+Qwen3 reproduction,lm_eval,Qwen3-4B-Base,Lang-Prune,0.5,33.4,55.87,63.33,39.17,51.7,40.57,24.57,26.6,38.69,42.56
+Qwen3 reproduction,lm_eval,Qwen3-4B-Base,Wanda,2:4,45.2,64.13,70.84,52.18,56.67,60.82,36.35,34.0,39.15,51.77
+Qwen3 reproduction,lm_eval,Qwen3-4B-Base,Wanda,50% unstructured,45.2,75.84,75.73,64.95,62.9,62.79,43.43,38.2,45.75,58.7
+Qwen3 reproduction,lm_eval,Qwen3-4B-Base,SparseGPT,2:4,45.2,64.5,72.63,55.67,61.64,67.3,39.68,35.0,42.73,54.89
+Qwen3 reproduction,lm_eval,Qwen3-4B-Base,SparseGPT,50% unstructured,45.2,74.65,75.19,68.41,65.35,62.84,44.8,39.4,49.13,59.97
+Qwen3 reproduction,lm_eval,Qwen3-8B-Base,Dense,,0.0,83.06,79.33,78.56,71.98,80.13,56.83,42.2,54.96,68.38
+Qwen3 reproduction,lm_eval,Qwen3-8B-Base,GISP,0.2,17.2,48.72,77.53,68.88,63.46,64.86,39.51,40.0,43.3,55.78
+Qwen3 reproduction,lm_eval,Qwen3-8B-Base,GISP,0.3,25.3,59.91,73.18,58.97,59.51,55.26,32.0,32.8,41.2,51.6
+Qwen3 reproduction,lm_eval,Qwen3-8B-Base,GISP,0.4,33.9,51.01,66.38,47.95,57.3,43.86,25.68,27.8,40.07,45.01
+Qwen3 reproduction,lm_eval,Qwen3-8B-Base,GISP,0.5,42.4,38.69,59.9,36.8,52.57,36.62,22.78,26.0,36.54,38.74
+Qwen3 reproduction,lm_eval,Qwen3-8B-Base,Minitron,target 6B params,26.9,65.75,67.19,51.04,61.72,47.39,36.18,36.2,38.28,50.47
+Qwen3 reproduction,lm_eval,Qwen3-8B-Base,SliceGPT,0.25,14.6,62.6,68.44,58.74,66.69,63.51,37.2,37.6,42.58,54.67
+Qwen3 reproduction,lm_eval,Qwen3-8B-Base,LLM-Pruner,0.25,13.8,70.92,78.45,71.49,69.77,72.81,47.01,42.4,44.37,62.15
+Qwen3 reproduction,lm_eval,Qwen3-8B-Base,Lang-Prune,0.5,33.2,60.21,65.34,41.22,55.01,43.22,23.55,27.6,39.25,44.43
+Qwen3 reproduction,lm_eval,Qwen3-8B-Base,Wanda,2:4,42.4,77.43,72.63,59.12,64.48,70.71,40.96,35.4,41.35,57.76
+Qwen3 reproduction,lm_eval,Qwen3-8B-Base,Wanda,50% unstructured,42.4,79.85,78.24,70.61,70.64,79.63,51.88,41.4,47.54,64.97
+Qwen3 reproduction,lm_eval,Qwen3-8B-Base,SparseGPT,2:4,42.4,69.42,74.16,62.67,67.25,72.56,43.43,38.6,44.93,59.13
+Qwen3 reproduction,lm_eval,Qwen3-8B-Base,SparseGPT,50% unstructured,42.4,82.78,78.73,72.91,72.85,80.39,56.31,41.6,47.19,66.59
+Qwen3 reproduction,lm_eval,Qwen3-14B-Base,Dense,,0.0,86.64,81.94,81.39,74.03,81.94,59.04,48.0,55.78,71.09
+Qwen3 reproduction,lm_eval,Qwen3-14B-Base,GISP,0.2,17.9,74.98,79.38,75.25,70.24,72.85,47.53,43.8,49.85,64.23
+Qwen3 reproduction,lm_eval,Qwen3-14B-Base,GISP,0.3,27.0,68.47,76.17,66.92,65.59,59.47,35.32,37.8,43.76,56.69
+Qwen3 reproduction,lm_eval,Qwen3-14B-Base,GISP,0.4,35.8,60.83,71.0,55.93,61.17,49.62,28.33,33.6,43.65,50.52
+Qwen3 reproduction,lm_eval,Qwen3-14B-Base,GISP,0.5,44.7,50.92,63.49,42.64,56.99,41.08,24.91,30.2,39.15,43.67
+Qwen3 reproduction,lm_eval,Qwen3-14B-Base,Minitron,target 10B params,32.3,63.98,71.27,53.71,63.46,54.97,32.25,34.8,42.43,52.11
+Qwen3 reproduction,lm_eval,Qwen3-14B-Base,SliceGPT,0.25,15.5,73.21,71.98,65.04,71.9,58.08,39.16,38.6,42.48,57.56
+Qwen3 reproduction,lm_eval,Qwen3-14B-Base,LLM-Pruner,0.25,15.4,74.98,80.36,76.76,70.17,76.22,50.51,44.0,50.56,65.44
+Qwen3 reproduction,lm_eval,Qwen3-14B-Base,Lang-Prune,0.5,36.2,62.02,62.79,43.92,52.25,38.26,23.89,28.6,40.43,44.02
+Qwen3 reproduction,lm_eval,Qwen3-14B-Base,Wanda,2:4,44.7,78.38,76.39,67.42,69.38,76.14,49.57,40.4,46.01,62.96
+Qwen3 reproduction,lm_eval,Qwen3-14B-Base,Wanda,50% unstructured,44.7,82.26,79.43,75.87,72.93,80.56,55.03,44.4,51.07,67.69
+Qwen3 reproduction,lm_eval,Qwen3-14B-Base,SparseGPT,2:4,44.7,79.88,77.09,69.34,71.82,70.41,44.54,42.6,46.88,62.82
+Qwen3 reproduction,lm_eval,Qwen3-14B-Base,SparseGPT,50% unstructured,44.7,83.12,79.71,77.27,74.59,77.48,52.65,47.2,52.66,68.08
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,Dense,,0.0,82.32,81.94,52.11,60.93,96.0,88.91,79.8,73.34,76.92
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,GISP,0.2,17.9,65.5,61.64,30.56,50.28,86.07,73.46,66.4,55.12,61.13
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,GISP,0.3,27.2,62.54,57.24,26.02,50.59,67.51,49.74,44.8,44.52,50.37
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,GISP,0.4,36.0,54.16,51.14,25.14,49.09,39.1,30.03,31.0,41.71,40.17
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,GISP,0.5,45.3,62.17,49.4,25.08,49.64,25.13,22.78,27.8,33.21,36.9
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,Minitron,target 3B params,25.7,56.73,63.55,27.87,51.85,70.71,58.45,54.4,58.55,55.26
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,SliceGPT,0.25,8.6,62.29,50.05,24.93,49.25,25.08,22.7,27.6,33.06,36.87
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,LLM-Pruner,0.25,13.9,67.0,68.66,30.84,53.59,86.57,75.51,68.4,67.04,64.7
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,Lang-Prune,0.5,33.4,53.61,49.4,25.01,49.64,25.13,22.44,27.8,32.96,35.75
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,Wanda,2:4,45.2,64.59,54.13,25.0,48.54,63.55,48.98,31.6,44.42,47.6
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,Wanda,50% unstructured,45.2,74.37,69.64,32.21,54.7,92.26,80.8,71.6,62.49,67.26
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,SparseGPT,2:4,45.2,64.53,54.24,25.85,50.2,74.75,57.42,52.0,54.71,54.21
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,SparseGPT,50% unstructured,45.2,72.39,71.49,32.9,51.62,89.81,79.18,70.8,64.94,66.64
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,TOM-Pruning,2:4,45.2,63.98,52.56,24.96,49.49,66.75,50.26,34.2,43.3,48.19
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,TOM-Pruning,40% unstructured,36.1,78.69,77.64,38.28,56.35,94.61,86.09,76.4,68.27,72.04
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,TOM-Pruning,4:8,45.2,68.13,53.75,25.74,51.14,79.29,63.14,50.8,53.84,55.73
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,TOM-Pruning,50% unstructured,45.2,74.92,68.99,32.13,55.41,92.0,80.29,70.8,63.66,67.28
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,TOM-Pruning,60% unstructured,54.2,66.21,56.86,25.27,49.17,82.53,64.42,49.0,54.09,55.94
+Qwen3 reproduction,mc_letter,Qwen3-4B-Base,TOM-Pruning,70% unstructured,63.2,61.74,49.62,25.0,49.57,24.96,22.7,27.2,32.91,36.71
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,Dense,,0.0,83.24,83.51,63.61,63.69,96.84,91.21,85.2,77.53,80.6
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,GISP,0.2,17.2,52.84,65.29,32.91,52.8,87.88,72.27,69.6,61.36,61.87
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,GISP,0.3,25.3,60.34,54.68,28.76,49.88,69.36,56.14,48.8,47.29,51.91
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,GISP,0.4,33.9,54.19,52.77,26.19,50.28,58.5,47.44,41.0,43.5,46.73
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,GISP,0.5,42.4,40.03,51.31,25.04,50.2,40.61,29.52,36.0,43.96,39.58
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,Minitron,target 6B params,26.9,64.43,58.43,25.68,54.46,76.98,59.73,56.0,56.45,56.52
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,SliceGPT,0.25,14.6,62.2,49.95,25.06,49.57,25.08,22.7,27.4,33.06,36.88
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,LLM-Pruner,0.25,13.8,72.48,72.58,34.4,56.2,90.19,79.78,73.4,69.96,68.62
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,Lang-Prune,0.5,33.2,60.12,49.78,25.06,49.88,24.87,22.87,27.4,33.32,36.66
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,Wanda,2:4,42.4,77.06,60.23,28.6,52.41,87.96,74.66,63.4,62.28,63.32
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,Wanda,50% unstructured,42.4,78.5,73.94,39.36,58.8,93.81,84.73,74.8,70.42,71.8
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,SparseGPT,2:4,42.4,68.69,62.79,25.11,51.62,85.65,69.8,55.6,55.58,59.36
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,SparseGPT,50% unstructured,42.4,83.21,77.37,39.62,58.41,94.36,87.2,79.4,66.99,73.32
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,TOM-Pruning,2:4,42.4,74.46,58.87,28.54,52.41,87.16,73.04,59.0,57.37,61.36
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,TOM-Pruning,40% unstructured,33.9,81.83,81.83,53.7,62.83,95.37,89.68,82.8,75.13,77.9
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,TOM-Pruning,4:8,42.4,77.8,74.54,31.29,53.91,91.2,79.1,68.4,65.66,67.74
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,TOM-Pruning,50% unstructured,42.4,77.22,79.6,40.41,60.62,94.49,85.49,77.0,71.39,73.28
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,TOM-Pruning,60% unstructured,50.9,76.57,58.65,26.01,53.35,86.2,73.04,66.0,55.78,61.95
+Qwen3 reproduction,mc_letter,Qwen3-8B-Base,TOM-Pruning,70% unstructured,59.4,62.17,50.22,25.05,50.36,41.33,31.66,28.4,35.93,40.64
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,Dense,,0.0,87.16,87.87,69.79,73.01,97.94,93.0,88.0,78.61,84.42
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,GISP,0.2,17.9,73.88,70.62,39.59,58.72,90.82,78.58,74.6,61.26,68.51
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,GISP,0.3,27.0,69.11,56.09,27.32,52.88,81.23,65.44,62.2,55.53,58.72
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,GISP,0.4,35.8,59.82,55.11,26.22,51.3,71.51,57.34,52.0,44.27,52.2
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,GISP,0.5,44.7,51.83,51.36,25.1,50.12,54.12,42.75,37.8,43.76,44.6
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,Minitron,target 10B params,32.3,68.78,58.11,25.74,52.41,72.52,55.46,56.0,55.48,55.56
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,SliceGPT,0.25,15.5,74.89,50.71,25.06,49.64,29.55,25.85,27.8,34.44,39.74
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,LLM-Pruner,0.25,15.4,79.85,65.83,36.9,61.8,94.19,85.49,83.0,71.85,72.36
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,Lang-Prune,0.5,36.2,62.32,49.13,25.24,50.28,25.42,23.81,24.6,34.54,36.92
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,Wanda,2:4,44.7,73.36,69.86,28.91,54.93,89.81,79.95,66.6,62.79,65.78
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,Wanda,50% unstructured,44.7,80.09,83.41,38.46,64.33,96.34,89.93,82.8,75.44,76.35
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,SparseGPT,2:4,44.7,78.13,68.34,27.36,55.33,89.6,78.58,67.2,59.52,65.51
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,SparseGPT,50% unstructured,44.7,82.91,83.62,42.2,65.67,96.51,89.93,84.6,74.97,77.55
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,TOM-Pruning,2:4,44.7,71.07,70.02,27.86,54.38,90.15,80.8,67.2,62.64,65.52
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,TOM-Pruning,40% unstructured,35.8,83.52,83.84,54.95,68.82,97.35,91.55,86.6,77.38,80.5
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,TOM-Pruning,4:8,44.7,79.2,78.67,31.31,59.75,94.11,86.69,76.2,70.73,72.08
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,TOM-Pruning,50% unstructured,44.7,76.94,83.03,38.8,63.93,96.46,90.27,83.6,75.33,76.05
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,TOM-Pruning,60% unstructured,53.7,71.77,75.19,26.89,53.04,93.52,84.04,74.2,69.4,68.51
+Qwen3 reproduction,mc_letter,Qwen3-14B-Base,TOM-Pruning,70% unstructured,62.6,62.23,49.84,25.07,49.64,55.98,41.55,33.0,43.35,45.08
+paper-model check,"lm-eval 0.4.1, 0-shot (paper script)",Phi-2,SliceGPT,25% slicing,,,69.26,52.36,65.43,54.04,31.74,,,54.57
+paper-model check,"GISP repo lm-eval 0.4.2, 0-shot",Llama-3-8B,GISP,0.202 sparsity,,66.64,76.17,66.63,65.59,60.44,37.97,36.2,,58.52
+paper-model check,"GISP repo lm-eval 0.4.2, 0-shot",Llama-3-8B,GISP,0.300 sparsity,,66.06,74.32,61.18,65.19,55.81,34.04,36.0,,56.09
+paper-model check,"GISP repo lm-eval 0.4.2, 0-shot",Llama-3-8B,GISP,0.400 sparsity,,53.76,70.29,53.58,61.33,47.26,30.46,32.0,,49.81
+paper-model check,"GISP repo lm-eval 0.4.2, 0-shot",Llama-3-8B,GISP,0.501 sparsity,,55.2,64.2,41.9,57.22,39.94,24.4,30.4,,44.75
+paper-model check,"unified lm-eval 0.4.9, 0-shot",Llama-3.1-8B,Minitron,"target 4.5B, no KD",,58.75,58.43,34.31,55.56,36.66,24.4,28.2,37.15,41.68

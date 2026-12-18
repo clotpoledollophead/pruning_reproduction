@@ -1,0 +1,3 @@
+path: LLM-Pruner
+upstream: https://github.com/horseee/LLM-Pruner.git
+commit: 128a07d977f9b205d60ab14cfbc6a78f8a8e39d2

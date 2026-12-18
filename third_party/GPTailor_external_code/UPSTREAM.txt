@@ -1,0 +1,3 @@
+path: GPTailor/external_code
+upstream: https://github.com/Guinan-Su/auto-merge-llm
+commit: c45aaac92919526514fa4d48ea21218ce3ee23a5

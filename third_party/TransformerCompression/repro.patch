@@ -1,0 +1,58 @@
+diff --git a/experiments/run_slicegpt.py b/experiments/run_slicegpt.py
+index e02332c..42148e9 100755
+--- a/experiments/run_slicegpt.py
++++ b/experiments/run_slicegpt.py
+@@ -36,7 +36,7 @@ def slicing_arg_parser(interactive: bool = True) -> argparse.Namespace:
+         help="Path to load the model to fine-tune (sliced) and tokenizer from",
+         default=None,
+     )
+-    parser.add_argument("--dtype", type=str, help="Data type to use.", choices=["fp32", "fp16"], default="fp16")
++    parser.add_argument("--dtype", type=str, help="Data type to use.", choices=["fp32", "fp16", "bf16"], default="fp16")
+     parser.add_argument(
+         "--cal-dataset",
+         type=str,
+@@ -116,6 +116,8 @@ def process_slicing_args(args):
+ 
+     if args.dtype == "fp16":
+         config.dtype = torch.float16
++    elif args.dtype == "bf16":
++        config.dtype = torch.bfloat16
+     elif args.dtype == "fp32":
+         config.dtype = torch.float32
+     else:
+@@ -263,6 +265,7 @@ def slicing_main(args: argparse.Namespace) -> None:
+     sliced_param_count = sum(int(p.nelement()) for p in model.parameters())
+     sliced_fraction = 1.0 - sliced_param_count / original_param_count
+     logging.info(f'Sliced model parameters: {sliced_param_count:,d} (sliced fraction {sliced_fraction:.4f})')
++    return model_adapter, tokenizer  # added: lets pruning_reproduction/runners evaluate in-process
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/src/slicegpt/__init__.py b/src/slicegpt/__init__.py
+index 5661eae..db9e61c 100644
+--- a/src/slicegpt/__init__.py
++++ b/src/slicegpt/__init__.py
+@@ -5,6 +5,10 @@ from .adapters.llama_adapter import LlamaModelAdapter
+ from .adapters.opt_adapter import OPTModelAdapter
+ from .adapters.phi2_adapter import Phi2ModelAdapter
+ from .adapters.phi3_adapter import Phi3ModelAdapter
++try:  # [repro] Qwen3 adapter needs transformers>=4.51; skip under the repo-pinned 4.41
++    from .adapters.qwen3_adapter import Qwen3ModelAdapter
++except ImportError:
++    pass
+ from .data_utils import get_dataset, prepare_dataloader
+ from .gpu_utils import benchmark, distribute_model, evaluate_ppl
+ from .hf_utils import get_model_and_tokenizer, load_sliced_model
+diff --git a/src/slicegpt/model_utils.py b/src/slicegpt/model_utils.py
+index 4e8833a..d6a034f 100644
+--- a/src/slicegpt/model_utils.py
++++ b/src/slicegpt/model_utils.py
+@@ -39,6 +39,8 @@ def get_layer0_inputs(model_adapter: ModelAdapter, batch: Tensor) -> tuple[Tenso
+ 
+     layer0_adapter = model_adapter.get_layers()[0]
+     layer0_catcher = Catcher()
++    # transformers>=4.53 reads decoder_layer.attention_type in the model forward (added for Qwen3 support)
++    layer0_catcher.attention_type = getattr(model_adapter.get_raw_layer_at(0), 'attention_type', 'full_attention')
+     model_adapter.set_raw_layer_at(0, layer0_catcher)
+ 
+     try:

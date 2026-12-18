@@ -1,0 +1,94 @@
+2026-12-16 08:15:44 - INFO :       We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+2026-12-16 08:15:48 - INFO :       Use taylor pruner...
+2026-12-16 08:15:48 - INFO :       Prepare multi-lingual calibration dataset: ['ar', 'iw', 'cs', 'ru', 'de', 'en', 'es', 'id', 'zh']
+2026-12-16 08:15:53 - INFO :       language = ar, Start Backwarding in iterative step = 0
+2026-12-16 08:16:01 - INFO :       [ar] Iter step 0 done, memory: 31394.57 MB
+2026-12-16 08:16:09 - INFO :       language = iw, Start Backwarding in iterative step = 0
+2026-12-16 08:16:17 - INFO :       [iw] Iter step 0 done, memory: 31526.37 MB
+2026-12-16 08:16:24 - INFO :       language = cs, Start Backwarding in iterative step = 0
+2026-12-16 08:16:33 - INFO :       [cs] Iter step 0 done, memory: 31657.32 MB
+2026-12-16 08:16:40 - INFO :       language = ru, Start Backwarding in iterative step = 0
+2026-12-16 08:16:47 - INFO :       [ru] Iter step 0 done, memory: 31528.05 MB
+2026-12-16 08:16:53 - INFO :       language = de, Start Backwarding in iterative step = 0
+2026-12-16 08:16:59 - INFO :       [de] Iter step 0 done, memory: 31528.90 MB
+2026-12-16 08:17:05 - INFO :       language = en, Start Backwarding in iterative step = 0
+2026-12-16 08:17:11 - INFO :       [en] Iter step 0 done, memory: 31529.74 MB
+2026-12-16 08:17:18 - INFO :       language = es, Start Backwarding in iterative step = 0
+2026-12-16 08:17:24 - INFO :       [es] Iter step 0 done, memory: 31660.69 MB
+2026-12-16 08:17:31 - INFO :       language = id, Start Backwarding in iterative step = 0
+2026-12-16 08:17:37 - INFO :       [id] Iter step 0 done, memory: 31531.43 MB
+2026-12-16 08:17:43 - INFO :       language = zh, Start Backwarding in iterative step = 0
+2026-12-16 08:17:53 - INFO :       [zh] Iter step 0 done, memory: 31532.27 MB
+2026-12-16 08:17:56 - INFO :       n_pruned: 221184, target_sparsity: 0.5, initial_total_channels: 442368
+2026-12-16 08:17:58 - INFO :       After Iter 1/1, #parameters: 5469324288
+2026-12-16 08:17:58 - INFO :       #Param before: 8190735360, #Param after: 5469324288, Ratio = 66.7745%
+2026-12-16 08:18:21 - INFO :       
+==================Generation Results After Pruning================
+
+2026-12-16 08:18:26 - INFO :       I believe the meaning of life is the same as the meaning of life, so what is the meaning of life? How can I get through life? How can I get through life? How can I get through life? I don't know if I think I can do it. Let me go.
+
+Okay, so what's next?
+
+Okay, so what's next?
+
+Okay, so what's next?
+
+Okay, so what's next?
+
+Okay, so what's next?
+
+Okay, so what's next?
+
+Okay, so what's next?
+
+Okay, so what's next?
+
+Okay, so what's next?
+
+Okay, so what's
+2026-12-16 08:18:31 - INFO :       Simply put, the theory of relativity states that 120020304566363636333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333
+2026-12-16 08:18:36 - INFO :       Building a website can be done in 10 simple steps:
+For a site, the amount is $90 per person, what is the amount of money in that? How many people are they, what is the amount, and what is the amount?
+You need to know what you need to have as a website, and the amount of money for 30 minutes, how much people are they, and what is the amount in that.
+
+The wording is the 10 simple steps of the steps for the website. You can help me with that. To clarify. I have a few more steps in the process of the text
+2026-12-16 08:18:38 - INFO :       Tweet: "I hate it when my phone battery dies."
+Sentiment: Negative
+###
+Tweet: "My day has been 👍"
+Sentiment: Positive
+###
+Tweet: "This is the link to the article"
+Sentiment: Neutral
+###
+Tweet: "This new music video was incredibile"
+Sentiment: Positive
+###
+Tweet: "I think this is a very good music video, I don't know what I have with the other, it's a very good day, but what I have the other day, it's a very good day, it's a very good day, it's a very good day,
+2026-12-16 08:18:42 - INFO :       Translate English to French:
+
+sea otter => loutre de mer
+
+peppermint => menthe poivrée
+
+plush girafe => girafe peluche
+
+cheese => chaise
+
+There is a translation of the words "Hello" in French.
+
+Okay, the translation of the words "Hello" in French. 
+
+Okay, the translation of the words "Hello" in French. 
+
+Okay, the translation of the words "Hello" in French. 
+
+Okay, the translation of the words "Hello" in French. 
+
+Okay, the translation of the words "Hello" in French. 
+
+Okay, the translation
+2026-12-16 08:18:42 - INFO :       
+==================Finish================
+
+2026-12-16 08:18:42 - INFO :       Computing PPL evaluation after pruning...

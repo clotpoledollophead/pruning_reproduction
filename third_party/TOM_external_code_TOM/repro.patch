@@ -1,0 +1,54 @@
+diff --git a/tom_pruning/model.py b/tom_pruning/model.py
+index d8d3248..1f98ef9 100644
+--- a/tom_pruning/model.py
++++ b/tom_pruning/model.py
+@@ -55,6 +55,8 @@ def capture_inputs(model, samples, device):
+             self.module = module
+             if hasattr(module, "layer_type"):
+                 self.layer_type = module.layer_type
++            if hasattr(module, "attention_type"):  # [repro] Qwen3 (transformers>=4.53) reads layer.attention_type
++                self.attention_type = module.attention_type
+ 
+         def forward(self, hidden_states, **kwargs):
+             inputs[cache["index"]] = hidden_states
+diff --git a/tom_pruning/prune.py b/tom_pruning/prune.py
+index b4dee32..d52f574 100644
+--- a/tom_pruning/prune.py
++++ b/tom_pruning/prune.py
+@@ -5,7 +5,7 @@ from .score import TOMStats, tom_score
+ 
+ 
+ @torch.no_grad()
+-def prune_tom(model, calibration, device, sparsity_ratio, lambda_m, sigma):
++def prune_tom(model, calibration, device, sparsity_ratio, lambda_m, sigma, prune_n=0, prune_m=0):
+     use_cache = model.config.use_cache
+     model.config.use_cache = False
+     try:
+@@ -39,7 +39,8 @@ def prune_tom(model, calibration, device, sparsity_ratio, lambda_m, sigma):
+                 for name, layer in layers.items():
+                     handles.append(layer.register_forward_hook(collect(name)))
+                 for j in range(nsamples):
+-                    outputs[j] = block(inputs[j], **block_args)[0]
++                    # [repro] add batch dim (as in the post-pruning pass below); Qwen3 rotary needs 3-D input
++                    outputs[j] = block(inputs[j].unsqueeze(0), **block_args)[0]
+             finally:
+                 for handle in handles:
+                     handle.remove()
+@@ -48,9 +49,14 @@ def prune_tom(model, calibration, device, sparsity_ratio, lambda_m, sigma):
+                 weight = layer.weight.data
+                 scores = tom_score(weight, stats[name], nsamples, lambda_m, sigma)
+                 mask = torch.zeros_like(weight, dtype=torch.bool)
+-                sorted_scores = torch.sort(scores, dim=-1, stable=True)
+-                indices = sorted_scores[1][:, :int(scores.shape[1] * sparsity_ratio)]
+-                mask.scatter_(1, indices, True)
++                if prune_n:  # [repro] N:M semi-structured (paper Sec. 5.1: 2:4, 4:8), Wanda-style per M-column group
++                    for ii in range(0, scores.shape[1], prune_m):
++                        group = scores[:, ii:ii + prune_m].float()
++                        mask.scatter_(1, ii + torch.topk(group, prune_n, dim=1, largest=False)[1], True)
++                else:
++                    sorted_scores = torch.sort(scores, dim=-1, stable=True)
++                    indices = sorted_scores[1][:, :int(scores.shape[1] * sparsity_ratio)]
++                    mask.scatter_(1, indices, True)
+                 weight[mask] = 0
+ 
+             for j in range(nsamples):

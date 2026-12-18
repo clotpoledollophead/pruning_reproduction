@@ -1,0 +1,119 @@
+2026-12-16 16:16:03 - INFO :       We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+2026-12-16 16:16:07 - INFO :       Use taylor pruner...
+2026-12-16 16:16:07 - INFO :       Prepare multi-lingual calibration dataset: ['ar', 'iw', 'cs', 'ru', 'de', 'en', 'es', 'id', 'zh']
+2026-12-16 16:16:13 - INFO :       language = ar, Start Backwarding in iterative step = 0
+2026-12-16 16:16:22 - INFO :       [ar] Iter step 0 done, memory: 31394.57 MB
+2026-12-16 16:16:31 - INFO :       language = iw, Start Backwarding in iterative step = 0
+2026-12-16 16:16:40 - INFO :       [iw] Iter step 0 done, memory: 31526.37 MB
+2026-12-16 16:16:46 - INFO :       language = cs, Start Backwarding in iterative step = 0
+2026-12-16 16:16:55 - INFO :       [cs] Iter step 0 done, memory: 31657.32 MB
+2026-12-16 16:17:03 - INFO :       language = ru, Start Backwarding in iterative step = 0
+2026-12-16 16:17:12 - INFO :       [ru] Iter step 0 done, memory: 31528.05 MB
+2026-12-16 16:17:18 - INFO :       language = de, Start Backwarding in iterative step = 0
+2026-12-16 16:17:27 - INFO :       [de] Iter step 0 done, memory: 31528.90 MB
+2026-12-16 16:17:38 - INFO :       language = en, Start Backwarding in iterative step = 0
+2026-12-16 16:17:46 - INFO :       [en] Iter step 0 done, memory: 31529.74 MB
+2026-12-16 16:17:54 - INFO :       language = es, Start Backwarding in iterative step = 0
+2026-12-16 16:18:02 - INFO :       [es] Iter step 0 done, memory: 31660.69 MB
+2026-12-16 16:18:10 - INFO :       language = id, Start Backwarding in iterative step = 0
+2026-12-16 16:18:19 - INFO :       [id] Iter step 0 done, memory: 31531.43 MB
+2026-12-16 16:18:24 - INFO :       language = zh, Start Backwarding in iterative step = 0
+2026-12-16 16:18:33 - INFO :       [zh] Iter step 0 done, memory: 31532.27 MB
+2026-12-16 16:18:36 - INFO :       n_pruned: 221184, target_sparsity: 0.5, initial_total_channels: 442368
+2026-12-16 16:18:38 - INFO :       After Iter 1/1, #parameters: 5469324288
+2026-12-16 16:18:38 - INFO :       #Param before: 8190735360, #Param after: 5469324288, Ratio = 66.7745%
+2026-12-16 16:19:20 - INFO :       
+==================Generation Results After Pruning================
+
+2026-12-16 16:19:25 - INFO :       I believe the meaning of life is the same as the meaning of life, so what is the meaning of life? How can I get through life? How can I get through life? How can I get through life? I don't know if I think I can do it. Let me go.
+
+Okay, so what's next?
+
+Okay, so what's next?
+
+Okay, so what's next?
+
+Okay, so what's next?
+
+Okay, so what's next?
+
+Okay, so what's next?
+
+Okay, so what's next?
+
+Okay, so what's next?
+
+Okay, so what's next?
+
+Okay, so what's
+2026-12-16 16:19:29 - INFO :       Simply put, the theory of relativity states that 120020304566363636333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333
+2026-12-16 16:19:34 - INFO :       Building a website can be done in 10 simple steps:
+For a site, the amount is $90 per person, what is the amount of money in that? How many people are they, what is the amount, and what is the amount?
+You need to know what you need to have as a website, and the amount of money for 30 minutes, how much people are they, and what is the amount in that.
+
+The wording is the 10 simple steps of the steps for the website. You can help me with that. To clarify. I have a few more steps in the process of the text
+2026-12-16 16:19:36 - INFO :       Tweet: "I hate it when my phone battery dies."
+Sentiment: Negative
+###
+Tweet: "My day has been 👍"
+Sentiment: Positive
+###
+Tweet: "This is the link to the article"
+Sentiment: Neutral
+###
+Tweet: "This new music video was incredibile"
+Sentiment: Positive
+###
+Tweet: "I think this is a very good music video, I don't know what I have with the other, it's a very good day, but what I have the other day, it's a very good day, it's a very good day, it's a very good day,
+2026-12-16 16:19:40 - INFO :       Translate English to French:
+
+sea otter => loutre de mer
+
+peppermint => menthe poivrée
+
+plush girafe => girafe peluche
+
+cheese => chaise
+
+There is a translation of the words "Hello" in French.
+
+Okay, the translation of the words "Hello" in French. 
+
+Okay, the translation of the words "Hello" in French. 
+
+Okay, the translation of the words "Hello" in French. 
+
+Okay, the translation of the words "Hello" in French. 
+
+Okay, the translation of the words "Hello" in French. 
+
+Okay, the translation
+2026-12-16 16:19:40 - INFO :       
+==================Finish================
+
+2026-12-16 16:19:40 - INFO :       Computing PPL evaluation after pruning...
+2026-12-16 16:49:02 - INFO :       ppl on c4 (ar): 18.501970291137695
+2026-12-16 16:49:02 - INFO :       ppl on c4 (iw): 45.53778839111328
+2026-12-16 16:49:02 - INFO :       ppl on c4 (cs): 13.0193510055542
+2026-12-16 16:49:02 - INFO :       ppl on c4 (ru): 11.892844200134277
+2026-12-16 16:49:02 - INFO :       ppl on c4 (de): 19.13419532775879
+2026-12-16 16:49:02 - INFO :       ppl on c4 (en): 47.44631576538086
+2026-12-16 16:49:02 - INFO :       ppl on c4 (es): 22.263893127441406
+2026-12-16 16:49:02 - INFO :       ppl on c4 (id): 13.315086364746094
+2026-12-16 16:49:02 - INFO :       ppl on c4 (zh): 20.50170135498047
+2026-12-16 16:49:02 - INFO :       ppl on c4 (fa): 9.90157699584961
+2026-12-16 16:49:02 - INFO :       ppl on c4 (uk): 8.17918872833252
+2026-12-16 16:49:02 - INFO :       ppl on c4 (pl): 19.712682723999023
+2026-12-16 16:49:02 - INFO :       ppl on c4 (nl): 21.022499084472656
+2026-12-16 16:49:02 - INFO :       ppl on c4 (fr): 17.53817367553711
+2026-12-16 16:49:02 - INFO :       ppl on c4 (ko): 23.368703842163086
+2026-12-16 16:49:02 - INFO :       ppl on c4 (sv): 26.84718894958496
+2026-12-16 16:49:02 - INFO :       ppl on c4 (da): 23.57571792602539
+2026-12-16 16:49:02 - INFO :       ppl on c4 (it): 18.36302947998047
+2026-12-16 16:49:02 - INFO :       ppl on c4 (pt): 19.843053817749023
+2026-12-16 16:49:02 - INFO :       ppl on c4 (ms): 23.376550674438477
+2026-12-16 16:49:02 - INFO :       ppl on c4 (ja): 32.75362777709961
+2026-12-16 16:49:02 - INFO :       ppl on c4 (vi): 21.195140838623047
+2026-12-16 16:49:02 - INFO :       ppl on c4 (bg): 11.078248023986816
+2026-12-16 16:49:02 - INFO :       ppl on c4 (ur): 8.624194145202637
+2026-12-16 16:49:02 - INFO :       ppl on c4 (am): 12.737566947937012

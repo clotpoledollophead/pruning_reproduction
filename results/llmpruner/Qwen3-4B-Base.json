@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "method": "LLM-Pruner",
+    "model": "Qwen/Qwen3-4B-Base",
+    "ckpt": "LangPrune/prune_log/llmpruner_Qwen3-4B-Base_r025/pytorch_model.bin",
+    "sparsity": 0.25
+  },
+  "params": {
+    "total": 3462135296,
+    "non_embedding": 3073179136,
+    "nonzero": 3462130510
+  },
+  "macs_per_token_linear": {
+    "dense": 3461939200,
+    "nonzero": 3461934414
+  },
+  "eval_config": {
+    "ppl_seqlen": 2048,
+    "tasks": [
+      "boolq",
+      "piqa",
+      "hellaswag",
+      "winogrande",
+      "arc_easy",
+      "arc_challenge",
+      "openbookqa",
+      "siqa"
+    ],
+    "num_fewshot": 0,
+    "lm_eval_version": "0.4.9"
+  },
+  "inference": {
+    "device": "NVIDIA A100 80GB PCIe",
+    "dtype": "torch.bfloat16",
+    "prefill_len": 512,
+    "prompt_len": 128,
+    "new_tokens": 128,
+    "prefill_ms_median": 42.05148003529757,
+    "prefill_tokens_per_s": 12175.552431691645,
+    "prefill_bs8_tokens_per_s": 17979.78108475031,
+    "generate_s_median": 4.161171323969029,
+    "decode_tokens_per_s": 30.76056956912565,
+    "peak_mem_gb": 8.243435008
+  },
+  "zero_shot": {
+    "boolq": {
+      "acc": 0.7217125382262997,
+      "acc_stderr": 0.007838292838766742
+    },
+    "piqa": {
+      "acc": 0.749727965179543,
+      "acc_stderr": 0.010106561880089798,
+      "acc_norm": 0.7557127312295974,
+      "acc_norm_stderr": 0.010024765172284228
+    },
+    "hellaswag": {
+      "acc": 0.4946225851424019,
+      "acc_stderr": 0.004989492828168534,
+      "acc_norm": 0.6702848038239394,
+      "acc_norm_stderr": 0.004691488813032193
+    },
+    "winogrande": {
+      "acc": 0.6732438831886346,
+      "acc_stderr": 0.01318199730213137
+    },
+    "arc_easy": {
+      "acc": 0.7436868686868687,
+      "acc_stderr": 0.008958775997918363,
+      "acc_norm": 0.7066498316498316,
+      "acc_norm_stderr": 0.009342508331708561
+    },
+    "arc_challenge": {
+      "acc": 0.4035836177474403,
+      "acc_stderr": 0.014337158914268448,
+      "acc_norm": 0.44795221843003413,
+      "acc_norm_stderr": 0.014532011498211667
+    },
+    "openbookqa": {
+      "acc": 0.294,
+      "acc_stderr": 0.020395095484936603,
+      "acc_norm": 0.39,
+      "acc_norm_stderr": 0.021834685869369215
+    },
+    "siqa": {
+      "acc": 0.47236438075742065,
+      "acc_stderr": 0.01129677560377425
+    },
+    "avg": 0.6047400484132197
+  },
+  "eval_seconds": 374.4161431789398
+}

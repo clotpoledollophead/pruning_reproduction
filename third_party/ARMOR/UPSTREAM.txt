@@ -1,0 +1,3 @@
+path: ARMOR
+upstream: https://github.com/LawrenceRLiu/ARMOR.git
+commit: 31a4713462043e38cc1bd0e444c84737636b7478

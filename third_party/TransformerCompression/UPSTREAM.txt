@@ -1,0 +1,3 @@
+path: TransformerCompression
+upstream: https://github.com/microsoft/TransformerCompression.git
+commit: 183cd92d8469bf3f1e979585a08dc382692bfbed

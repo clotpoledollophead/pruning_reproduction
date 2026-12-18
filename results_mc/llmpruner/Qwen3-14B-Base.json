@@ -1,0 +1,183 @@
+{
+  "meta": {
+    "method": "LLM-Pruner",
+    "model": "Qwen/Qwen3-14B-Base",
+    "ckpt": "LangPrune/prune_log/llmpruner_Qwen3-14B-Base_r025/pytorch_model.bin",
+    "sparsity": 0.25
+  },
+  "params": {
+    "total": 12495518720,
+    "non_embedding": 10939694080,
+    "nonzero": 12495411695
+  },
+  "macs_per_token_linear": {
+    "dense": 11717181440,
+    "nonzero": 11717142292
+  },
+  "eval_config": {
+    "ppl_seqlen": 2048,
+    "tasks": [
+      "boolq",
+      "piqa",
+      "hellaswag",
+      "winogrande",
+      "arc_easy",
+      "arc_challenge",
+      "openbookqa",
+      "siqa"
+    ],
+    "num_fewshot": 0,
+    "lm_eval_version": "0.4.9",
+    "prompt_style": "mc",
+    "prompt_source": "prompt-samples/task_data.py format_example; letter loglikelihood"
+  },
+  "inference": {
+    "device": "NVIDIA A100 80GB PCIe",
+    "dtype": "torch.bfloat16",
+    "prefill_len": 512,
+    "prompt_len": 128,
+    "new_tokens": 128,
+    "prefill_ms_median": 83.11138907447457,
+    "prefill_tokens_per_s": 6160.407204134277,
+    "prefill_bs8_tokens_per_s": 7053.166459260247,
+    "generate_s_median": 4.6010125069878995,
+    "decode_tokens_per_s": 27.819963498381473,
+    "peak_mem_gb": 26.340219392
+  },
+  "zero_shot": {
+    "boolq": {
+      "acc": 0.7984709480122324,
+      "n": 3270,
+      "pred_dist": {
+        "no": 1638,
+        "yes": 1632
+      },
+      "gold_dist": {
+        "no": 1237,
+        "yes": 2033
+      }
+    },
+    "piqa": {
+      "acc": 0.6583242655059848,
+      "n": 1838,
+      "pred_dist": {
+        "A": 612,
+        "B": 1226
+      },
+      "gold_dist": {
+        "A": 910,
+        "B": 928
+      }
+    },
+    "hellaswag": {
+      "acc": 0.3690499900418243,
+      "n": 10042,
+      "pred_dist": {
+        "A": 6542,
+        "B": 778,
+        "C": 1060,
+        "D": 1662
+      },
+      "gold_dist": {
+        "A": 2515,
+        "B": 2485,
+        "C": 2584,
+        "D": 2458
+      }
+    },
+    "winogrande": {
+      "acc": 0.6179952644041041,
+      "n": 1267,
+      "pred_dist": {
+        "A": 386,
+        "B": 881
+      },
+      "gold_dist": {
+        "A": 628,
+        "B": 639
+      }
+    },
+    "arc_easy": {
+      "acc": 0.9419191919191919,
+      "n": 2376,
+      "pred_dist": {
+        "1": 25,
+        "2": 22,
+        "3": 24,
+        "4": 26,
+        "A": 571,
+        "B": 575,
+        "C": 599,
+        "D": 532,
+        "E": 2
+      },
+      "gold_dist": {
+        "1": 26,
+        "2": 22,
+        "3": 23,
+        "4": 26,
+        "A": 570,
+        "B": 563,
+        "C": 610,
+        "D": 535,
+        "E": 1
+      }
+    },
+    "arc_challenge": {
+      "acc": 0.8549488054607508,
+      "n": 1172,
+      "pred_dist": {
+        "1": 4,
+        "2": 9,
+        "3": 7,
+        "4": 2,
+        "A": 272,
+        "B": 308,
+        "C": 293,
+        "D": 277
+      },
+      "gold_dist": {
+        "1": 3,
+        "2": 10,
+        "3": 7,
+        "4": 2,
+        "A": 263,
+        "B": 301,
+        "C": 303,
+        "D": 283
+      }
+    },
+    "openbookqa": {
+      "acc": 0.83,
+      "n": 500,
+      "pred_dist": {
+        "A": 132,
+        "B": 119,
+        "C": 122,
+        "D": 127
+      },
+      "gold_dist": {
+        "A": 138,
+        "B": 126,
+        "C": 132,
+        "D": 104
+      }
+    },
+    "siqa": {
+      "acc": 0.7185261003070624,
+      "n": 1954,
+      "pred_dist": {
+        "A": 561,
+        "B": 756,
+        "C": 637
+      },
+      "gold_dist": {
+        "A": 643,
+        "B": 654,
+        "C": 657
+      }
+    },
+    "avg": 0.7236543207063939
+  },
+  "eval_seconds": 1094.8175857067108
+}

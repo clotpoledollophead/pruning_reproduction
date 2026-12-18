@@ -1,0 +1,37 @@
+# upstream clones (recorded in third_party/)
+/ARMOR/
+/GISP/
+/LangPrune/
+/LLM-Pruner/
+/Minitron/
+/Model-Optimizer/
+/TransformerCompression/
+/TOM/
+/GPTailor/
+/TRSP/
+/compression/
+
+# large / regenerable
+/logs/
+/outputs/
+/unified_eval/mc_data/
+results/_smoke/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.pdf
+__pycache__/
+*.pyc
+jobs/.lock
+jobs/STOP*
+jobs/running/*.pgid
+jobs/running/*.gpu
+results/orig_raw/**/vocab.json
+results/orig_raw/**/tokenizer.json
+results/orig_raw/**/merges.txt
+results/orig_raw/**/tokenizer_config.json
+results/orig_raw/**/special_tokens_map.json
+results/orig_raw/**/added_tokens.json
+results/orig_raw/LLM_data/
+results/orig_raw/GISP/outputs/*smoke*/

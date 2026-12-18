@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "method": "dense",
+    "model": "Qwen/Qwen3-8B-Base"
+  },
+  "params": {
+    "total": 8190735360,
+    "non_embedding": 6946075648,
+    "nonzero": 8190678118
+  },
+  "macs_per_token_linear": {
+    "dense": 7568097280,
+    "nonzero": 7568094052
+  },
+  "eval_config": {
+    "ppl_seqlen": 2048,
+    "tasks": [
+      "boolq",
+      "piqa",
+      "hellaswag",
+      "winogrande",
+      "arc_easy",
+      "arc_challenge",
+      "openbookqa",
+      "siqa"
+    ],
+    "num_fewshot": 0,
+    "lm_eval_version": "0.4.9",
+    "prompt_style": "mc",
+    "prompt_source": "prompt-samples/task_data.py format_example; letter loglikelihood"
+  },
+  "inference": {
+    "device": "NVIDIA A100 80GB PCIe",
+    "dtype": "torch.bfloat16",
+    "prefill_len": 512,
+    "prompt_len": 128,
+    "new_tokens": 128,
+    "prefill_ms_median": 60.40177203249186,
+    "prefill_tokens_per_s": 8476.572503942109,
+    "prefill_bs8_tokens_per_s": 10355.970064254112,
+    "generate_s_median": 4.136381410062313,
+    "decode_tokens_per_s": 30.944921976639414,
+    "peak_mem_gb": 17.668260352
+  },
+  "zero_shot": {
+    "boolq": {
+      "acc": 0.8324159021406727,
+      "n": 3270
+    },
+    "piqa": {
+      "acc": 0.8351468988030468,
+      "n": 1838
+    },
+    "hellaswag": {
+      "acc": 0.6361282613025294,
+      "n": 10042
+    },
+    "winogrande": {
+      "acc": 0.6369376479873717,
+      "n": 1267
+    },
+    "arc_easy": {
+      "acc": 0.9684343434343434,
+      "n": 2376
+    },
+    "arc_challenge": {
+      "acc": 0.9121160409556314,
+      "n": 1172
+    },
+    "openbookqa": {
+      "acc": 0.852,
+      "n": 500
+    },
+    "siqa": {
+      "acc": 0.7753326509723644,
+      "n": 1954
+    },
+    "avg": 0.806063968199495
+  },
+  "eval_seconds": 889.7365164756775
+}
