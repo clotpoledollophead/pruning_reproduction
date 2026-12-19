@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "method": "D2Quant",
+    "model": "Qwen/Qwen3-8B-Base",
+    "bits": 2,
+    "group_size": 128,
+    "backend": "gptaq",
+    "rotate": true,
+    "dsq": true,
+    "dac": true,
+    "cal": "wikitext2 128x2048 seed0",
+    "quant_seconds": 1520.583039522171,
+    "note": "weight-only fake quant (dequantized bf16 weights); speed = dense. avg bits of linear layers excl. scales/zeros = bits",
+    "linear_params": 6945767424
+  },
+  "params": {
+    "total": 8190735360,
+    "non_embedding": 6946075648,
+    "nonzero": 8190678118
+  },
+  "macs_per_token_linear": {
+    "dense": 7568097280,
+    "nonzero": 5452033064
+  },
+  "eval_config": {
+    "ppl_seqlen": 2048,
+    "tasks": [
+      "boolq",
+      "piqa",
+      "hellaswag",
+      "winogrande",
+      "arc_easy",
+      "arc_challenge",
+      "openbookqa",
+      "siqa"
+    ],
+    "num_fewshot": 0,
+    "lm_eval_version": "0.4.9",
+    "prompt_style": "mc",
+    "prompt_source": "prompt-samples/task_data.py format_example; letter loglikelihood"
+  },
+  "inference": {
+    "device": "NVIDIA A100 80GB PCIe",
+    "dtype": "torch.bfloat16",
+    "prefill_len": 512,
+    "prompt_len": 128,
+    "new_tokens": 128,
+    "prefill_ms_median": 59.81763615272939,
+    "prefill_tokens_per_s": 8559.348595667268,
+    "prefill_bs8_tokens_per_s": 10392.755740539085,
+    "generate_s_median": 3.6716698568779975,
+    "decode_tokens_per_s": 34.86152213827791,
+    "peak_mem_gb": 19.822354944
+  },
+  "zero_shot": {
+    "boolq": {
+      "acc": 0.7122324159021407,
+      "n": 3270,
+      "pred_dist": {
+        "no": 440,
+        "yes": 2830
+      },
+      "gold_dist": {
+        "no": 1237,
+        "yes": 2033
+      }
+    },
+    "piqa": {
+      "acc": 0.5963003264417845,
+      "n": 1838,
+      "pred_dist": {
+        "A": 1088,
+        "B": 750
+      },
+      "gold_dist": {
+        "A": 910,
+        "B": 928
+      }
+    },
+    "hellaswag": {
+      "acc": 0.2635929097789285,
+      "n": 10042,
+      "pred_dist": {
+        "A": 8135,
+        "B": 483,
+        "C": 178,
+        "D": 1246
+      },
+      "gold_dist": {
+        "A": 2515,
+        "B": 2485,
+        "C": 2584,
+        "D": 2458
+      }
+    },
+    "winogrande": {
+      "acc": 0.5027624309392266,
+      "n": 1267,
+      "pred_dist": {
+        "A": 462,
+        "B": 805
+      },
+      "gold_dist": {
+        "A": 628,
+        "B": 639
+      }
+    },
+    "arc_easy": {
+      "acc": 0.7891414141414141,
+      "n": 2376,
+      "pred_dist": {
+        "1": 36,
+        "2": 24,
+        "3": 17,
+        "4": 20,
+        "A": 432,
+        "B": 689,
+        "C": 599,
+        "D": 558,
+        "E": 1
+      },
+      "gold_dist": {
+        "1": 26,
+        "2": 22,
+        "3": 23,
+        "4": 26,
+        "A": 570,
+        "B": 563,
+        "C": 610,
+        "D": 535,
+        "E": 1
+      }
+    },
+    "arc_challenge": {
+      "acc": 0.643344709897611,
+      "n": 1172,
+      "pred_dist": {
+        "1": 3,
+        "2": 9,
+        "3": 8,
+        "4": 2,
+        "A": 176,
+        "B": 433,
+        "C": 279,
+        "D": 262
+      },
+      "gold_dist": {
+        "1": 3,
+        "2": 10,
+        "3": 7,
+        "4": 2,
+        "A": 263,
+        "B": 301,
+        "C": 303,
+        "D": 283
+      }
+    },
+    "openbookqa": {
+      "acc": 0.542,
+      "n": 500,
+      "pred_dist": {
+        "A": 127,
+        "B": 138,
+        "C": 120,
+        "D": 115
+      },
+      "gold_dist": {
+        "A": 138,
+        "B": 126,
+        "C": 132,
+        "D": 104
+      }
+    },
+    "siqa": {
+      "acc": 0.5122824974411464,
+      "n": 1954,
+      "pred_dist": {
+        "A": 198,
+        "B": 1129,
+        "C": 627
+      },
+      "gold_dist": {
+        "A": 643,
+        "B": 654,
+        "C": 657
+      }
+    },
+    "avg": 0.5702070880677815
+  },
+  "eval_seconds": 824.7060508728027
+}

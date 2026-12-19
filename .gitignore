@@ -35,3 +35,4 @@ results/orig_raw/**/special_tokens_map.json
 results/orig_raw/**/added_tokens.json
 results/orig_raw/LLM_data/
 results/orig_raw/GISP/outputs/*smoke*/
+compression/data_d2quant/

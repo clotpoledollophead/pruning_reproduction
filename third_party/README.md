@@ -17,9 +17,9 @@ git -C <path> apply third_party/<name>/repro.patch && cp -r third_party/<name>/a
 | `Model-Optimizer` | https://github.com/NVIDIA/Model-Optimizer.git | `66422a1` | yes |
 | `TransformerCompression` | https://github.com/microsoft/TransformerCompression.git | `183cd92` | yes |
 | `TOM/external_code_TOM` | https://github.com/hjc1002/TOM | `4aaf8af` | yes |
-| `compression/D2Quant` | https://github.com/XIANGLONGYAN/D2Quant | `28f274e` | no |
+| `compression/D2Quant` | https://github.com/XIANGLONGYAN/D2Quant | `28f274e` | yes (+ submodule `fast-hadamard-transform` @ `4ea722e`) |
 | `compression/SliderQuant` | https://github.com/deep-optimization/SliderQuant | `bf2641e` | no |
 | `compression/Swift-SVD` | https://github.com/hiahei/Swift-SVD | `58f5771` | no |
-| `compression/Zero-Sum-SVD` | https://github.com/mint-vu/Zero-Sum-SVD | `37e73f6` | no |
+| `compression/Zero-Sum-SVD` | https://github.com/mint-vu/Zero-Sum-SVD | `37e73f6` | yes |
 | `GPTailor/external_code` | https://github.com/Guinan-Su/auto-merge-llm | `c45aaac` | no |
 | `TRSP/external_code` | https://github.com/fmk345/TRSP | `9fb3435` | no |

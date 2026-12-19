@@ -10,6 +10,7 @@ for d in third_party/*/; do
   commit=$(sed -n 's/^commit: //p' "$d/UPSTREAM.txt")
   if [ ! -d "$path/.git" ]; then git clone -q "$url" "$path"; fi
   git -C "$path" checkout -q "$commit"
+  git -C "$path" submodule update --init -q  # D2Quant: fast-hadamard-transform
   if [ -f "$d/repro.patch" ]; then
     git -C "$path" apply --check "$(pwd)/$d/repro.patch" 2>/dev/null && git -C "$path" apply "$(pwd)/$d/repro.patch" \
       || echo "  (patch already applied or conflicts: $path)"

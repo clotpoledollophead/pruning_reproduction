@@ -1,0 +1,195 @@
+{
+  "meta": {
+    "method": "Swift-SVD",
+    "model": "Qwen/Qwen3-14B-Base",
+    "ratio": 0.4,
+    "rank_allocation": "uniform",
+    "ranks": {
+      "query": 1024,
+      "key": 341,
+      "value": 341,
+      "output": 1024,
+      "gate": 1582,
+      "up": 1582,
+      "down": 1582
+    },
+    "cal": "c4 256x2048 seed42",
+    "dtype": "float16",
+    "svd_seconds": 1334.212516784668,
+    "apply_seconds": 8.341842889785767,
+    "note": "params counted factored r*(m+n); eval runs the dense V_r V_r^T W weights (speed = dense)"
+  },
+  "params": {
+    "total": 6839434240,
+    "non_embedding": 5283609600,
+    "nonzero": 6839434240
+  },
+  "macs_per_token_linear": {
+    "dense": 13989969920,
+    "nonzero": 13989934540
+  },
+  "eval_config": {
+    "ppl_seqlen": 2048,
+    "tasks": [
+      "boolq",
+      "piqa",
+      "hellaswag",
+      "winogrande",
+      "arc_easy",
+      "arc_challenge",
+      "openbookqa",
+      "siqa"
+    ],
+    "num_fewshot": 0,
+    "lm_eval_version": "0.4.9",
+    "prompt_style": "mc",
+    "prompt_source": "prompt-samples/task_data.py format_example; letter loglikelihood"
+  },
+  "inference": {
+    "device": "NVIDIA A100 80GB PCIe",
+    "dtype": "torch.float16",
+    "prefill_len": 512,
+    "prompt_len": 128,
+    "new_tokens": 128,
+    "prefill_ms_median": 105.74685805477202,
+    "prefill_tokens_per_s": 4841.751418607704,
+    "prefill_bs8_tokens_per_s": 5921.835018772133,
+    "generate_s_median": 4.143305842066184,
+    "decode_tokens_per_s": 30.89320578279323,
+    "peak_mem_gb": 30.832056832
+  },
+  "zero_shot": {
+    "boolq": {
+      "acc": 0.6211009174311927,
+      "n": 3270,
+      "pred_dist": {
+        "no": 16,
+        "yes": 3254
+      },
+      "gold_dist": {
+        "no": 1237,
+        "yes": 2033
+      }
+    },
+    "piqa": {
+      "acc": 0.49836779107725787,
+      "n": 1838,
+      "pred_dist": {
+        "A": 1546,
+        "B": 292
+      },
+      "gold_dist": {
+        "A": 910,
+        "B": 928
+      }
+    },
+    "hellaswag": {
+      "acc": 0.24805815574586737,
+      "n": 10042,
+      "pred_dist": {
+        "A": 9512,
+        "B": 210,
+        "C": 15,
+        "D": 305
+      },
+      "gold_dist": {
+        "A": 2515,
+        "B": 2485,
+        "C": 2584,
+        "D": 2458
+      }
+    },
+    "winogrande": {
+      "acc": 0.4925019731649566,
+      "n": 1267,
+      "pred_dist": {
+        "A": 837,
+        "B": 430
+      },
+      "gold_dist": {
+        "A": 628,
+        "B": 639
+      }
+    },
+    "arc_easy": {
+      "acc": 0.24957912457912457,
+      "n": 2376,
+      "pred_dist": {
+        "1": 69,
+        "2": 12,
+        "3": 1,
+        "4": 15,
+        "A": 2005,
+        "B": 176,
+        "C": 6,
+        "D": 92
+      },
+      "gold_dist": {
+        "1": 26,
+        "2": 22,
+        "3": 23,
+        "4": 26,
+        "A": 570,
+        "B": 563,
+        "C": 610,
+        "D": 535,
+        "E": 1
+      }
+    },
+    "arc_challenge": {
+      "acc": 0.22866894197952217,
+      "n": 1172,
+      "pred_dist": {
+        "1": 16,
+        "3": 1,
+        "4": 5,
+        "A": 1015,
+        "B": 82,
+        "C": 4,
+        "D": 49
+      },
+      "gold_dist": {
+        "1": 3,
+        "2": 10,
+        "3": 7,
+        "4": 2,
+        "A": 263,
+        "B": 301,
+        "C": 303,
+        "D": 283
+      }
+    },
+    "openbookqa": {
+      "acc": 0.262,
+      "n": 500,
+      "pred_dist": {
+        "A": 423,
+        "B": 18,
+        "C": 3,
+        "D": 56
+      },
+      "gold_dist": {
+        "A": 138,
+        "B": 126,
+        "C": 132,
+        "D": 104
+      }
+    },
+    "siqa": {
+      "acc": 0.31525076765609006,
+      "n": 1954,
+      "pred_dist": {
+        "A": 1783,
+        "B": 166,
+        "C": 5
+      },
+      "gold_dist": {
+        "A": 643,
+        "B": 654,
+        "C": 657
+      }
+    },
+    "avg": 0.36444095895425144
+  },
+  "eval_seconds": 1134.0244116783142
+}

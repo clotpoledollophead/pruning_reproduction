@@ -1,0 +1,72 @@
+diff --git a/main_zero_sum.py b/main_zero_sum.py
+index 19b10bc..d61bbf4 100644
+--- a/main_zero_sum.py
++++ b/main_zero_sum.py
+@@ -389,7 +389,7 @@ def main():
+                     model = model.to(dtype=target_eval_dtype)
+                 ppl_before_gd = ppl_eval(
+                     model, tokenizer,
+-                    datasets=['wikitext2', 'c4', 'ptb'],
++                    datasets=[d.strip() for d in args.final_eval_datasets.split(',') if d.strip()],  # [repro] was ['wikitext2', 'c4', 'ptb'] (eval only; C4/PTB need local files)
+                     model_seq_len=args.model_seq_len,
+                     batch_size=4,
+                     device=args.DEV,
+@@ -424,7 +424,7 @@ def main():
+                     model = model.to(dtype=target_eval_dtype)
+                 outer_stage_ppl = ppl_eval(
+                     model, tokenizer,
+-                    datasets=['wikitext2', 'c4', 'ptb'],
++                    datasets=[d.strip() for d in args.final_eval_datasets.split(',') if d.strip()],  # [repro] was ['wikitext2', 'c4', 'ptb'] (eval only; C4/PTB need local files)
+                     model_seq_len=args.model_seq_len,
+                     batch_size=4,
+                     device=args.DEV,
+@@ -502,7 +502,7 @@ def main():
+                     model = model.to(dtype=target_eval_dtype)
+                 outer_stage_ppl = ppl_eval(
+                     model, tokenizer,
+-                    datasets=['wikitext2', 'c4', 'ptb'],
++                    datasets=[d.strip() for d in args.final_eval_datasets.split(',') if d.strip()],  # [repro] was ['wikitext2', 'c4', 'ptb'] (eval only; C4/PTB need local files)
+                     model_seq_len=args.model_seq_len,
+                     batch_size=4,
+                     device=args.DEV,
+@@ -652,7 +652,7 @@ def main():
+                 model = model.to(dtype=target_eval_dtype)
+             outer_stage_ppl = ppl_eval(
+                 model, tokenizer,
+-                datasets=['wikitext2', 'c4', 'ptb'],
++                datasets=[d.strip() for d in args.final_eval_datasets.split(',') if d.strip()],  # [repro] was ['wikitext2', 'c4', 'ptb'] (eval only; C4/PTB need local files)
+                 model_seq_len=args.model_seq_len,
+                 batch_size=4,
+                 device=args.DEV,
+@@ -675,7 +675,7 @@ def main():
+                 model = model.to(dtype=target_eval_dtype)
+             ppl_before_pullsubspace = ppl_eval(
+                 model, tokenizer,
+-                datasets=['wikitext2', 'c4', 'ptb'],
++                datasets=[d.strip() for d in args.final_eval_datasets.split(',') if d.strip()],  # [repro] was ['wikitext2', 'c4', 'ptb'] (eval only; C4/PTB need local files)
+                 model_seq_len=args.model_seq_len,
+                 batch_size=4,
+                 device=args.DEV,
+@@ -735,7 +735,7 @@ def main():
+                 model = model.to(dtype=target_eval_dtype)
+             ppl_after_pullsubspace = ppl_eval(
+                 model, tokenizer,
+-                datasets=['wikitext2', 'c4', 'ptb'],
++                datasets=[d.strip() for d in args.final_eval_datasets.split(',') if d.strip()],  # [repro] was ['wikitext2', 'c4', 'ptb'] (eval only; C4/PTB need local files)
+                 model_seq_len=args.model_seq_len,
+                 batch_size=4,
+                 device=args.DEV,
+diff --git a/utils/model_utils.py b/utils/model_utils.py
+index e130e9d..0134971 100644
+--- a/utils/model_utils.py
++++ b/utils/model_utils.py
+@@ -133,7 +133,8 @@ def get_layers(model_name: str, model):
+         raise AttributeError(f"Cannot find DeepSeek layers on object type {type(model)}")
+ 
+     # LLaMA, Mistral, Vicuna family
+-    if ("llama" in name) or ("mistral" in name) or ("vicuna" in name):
++    # [repro] Qwen3 has the same decoder layout as LLaMA (model.model.layers, q/k/v/o + gate/up/down)
++    if ("llama" in name) or ("mistral" in name) or ("vicuna" in name) or ("qwen" in name):
+         # Case A: model is a CausalLM wrapper, has .model.layers
+         if hasattr(model, "model") and hasattr(model.model, "layers"):
+             return model.model.layers

@@ -1,0 +1,18 @@
+diff --git a/d2quant/quantization/dsq_3bit.py b/d2quant/quantization/dsq_3bit.py
+index 9d3c06d..b6a5c01 100644
+--- a/d2quant/quantization/dsq_3bit.py
++++ b/d2quant/quantization/dsq_3bit.py
+@@ -80,7 +80,12 @@ def fit_dual_scale_3bit(
+ 
+         # Solve G * r = rhs (batched)
+         # torch.linalg.solve expects [m,3,3] and [m,3] -> [m,3]
+-        r_raw = torch.linalg.solve(G, rhs)
++        # [repro] rows whose sign patterns coincide (B_i = +/-B_j) give a singular G and solve() raised
++        # LinAlgError on Qwen3-4B; only those rows use the pseudo-inverse (min-norm LS of the same system).
++        r_raw, info = torch.linalg.solve_ex(G, rhs)
++        bad = info != 0
++        if bad.any():
++            r_raw[bad] = (torch.linalg.pinv(G[bad]) @ rhs[bad].unsqueeze(-1)).squeeze(-1)
+ 
+         r0_raw = r_raw[:, 0]
+         r1_raw = r_raw[:, 1]
